@@ -6,8 +6,8 @@ $sites = [
 	['Site pro', '2 790 €', 'Jusqu\'à 10 pages', ['Tout le site vitrine', 'Blog ou actualités', 'Référencement approfondi', 'Statistiques de visites'], false, 'Site vitrine'],
 ];
 $sites_plus = [
-	['Boutique en ligne', 'Shopify ou WooCommerce, jusqu\'à 50 produits', 'dès 3 990 €'],
-	['Refonte d\'un site existant', 'Nouveau design, contenus repris', 'dès 990 €'],
+	['Boutique en ligne', 'Shopify ou WooCommerce, jusqu\'à 50 produits', 'à partir de 3 990 €'],
+	['Refonte d\'un site existant', 'Nouveau design, contenus repris', 'à partir de 990 €'],
 	['Page supplémentaire', '', '150 €'],
 	['Rédaction des textes', 'Par page', '90 €'],
 ];
@@ -45,7 +45,7 @@ $objets = [
 			<div class="formule<?php echo $f[4] ? ' phare' : ''; ?>">
 				<?php if ($f[4]) echo '<span class="etiquette">Le plus demandé</span>'; ?>
 				<h3><?php echo esc_html($f[0]); ?></h3>
-				<p class="prix"><?php echo esc_html($f[1]); ?></p>
+				<p class="prix"><small class="apd">À partir de</small><?php echo esc_html($f[1]); ?></p>
 				<p class="sous"><?php echo esc_html($f[2]); ?></p>
 				<ul class="liste"><?php foreach ($f[3] as $l) echo '<li>' . esc_html($l) . '</li>'; ?></ul>
 				<a class="btn<?php echo $f[4] ? '' : ' lign'; ?>" href="<?php echo $devis($f[5]); ?>">Demander un devis</a>
@@ -65,7 +65,7 @@ $objets = [
 		<?php foreach ($identite as $f) : ?>
 			<div class="formule<?php echo $f[3] ? ' phare' : ''; ?>">
 				<h3><?php echo esc_html($f[0]); ?></h3>
-				<p class="prix"><?php echo esc_html($f[1]); ?></p>
+				<p class="prix"><small class="apd">À partir de</small><?php echo esc_html($f[1]); ?></p>
 				<p class="sous"><?php echo esc_html($f[2]); ?></p>
 				<a class="btn<?php echo $f[3] ? '' : ' lign'; ?>" href="<?php echo $devis('Identité visuelle'); ?>">Demander un devis</a>
 			</div>
@@ -79,7 +79,7 @@ $objets = [
 		<?php foreach ($suivi as $f) : ?>
 			<div class="formule<?php echo $f[4] ? ' phare' : ''; ?>">
 				<h3><?php echo esc_html($f[0]); ?></h3>
-				<p class="prix"><?php echo esc_html($f[1]); ?> <small><?php echo esc_html($f[2]); ?></small></p>
+				<p class="prix"><small class="apd">À partir de</small><?php echo esc_html($f[1]); ?> <small><?php echo esc_html($f[2]); ?></small></p>
 				<ul class="liste"><?php foreach ($f[3] as $l) echo '<li>' . esc_html($l) . '</li>'; ?></ul>
 				<a class="btn<?php echo $f[4] ? '' : ' lign'; ?>" href="<?php echo $devis('Accompagnement'); ?>">Choisir <?php echo esc_html($f[0]); ?></a>
 			</div>

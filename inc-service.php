@@ -55,7 +55,8 @@ get_header(); ?>
 	<p class="sur"><?php echo $poles[$slug][2]; ?> · <?php echo esc_html($poles[$slug][0]); ?></p>
 	<h1><?php echo $s['titre']; ?></h1>
 	<p class="intro"><?php echo esc_html($s['intro']); ?></p>
-	<div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('devis')); ?>">Demander un devis</a><a class="btn lign" href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prendre rendez-vous</a></div>
+	<p class="prix-tete"><?php echo esc_html($poles[$slug][3]); ?></p>
+	<div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('devis')); ?>">Demander un devis</a><a class="btn lign" href="<?php echo esc_url(aw_url('tarifs')); ?>">Voir tous les tarifs</a></div>
 </div></section>
 
 <section><div class="wrap">

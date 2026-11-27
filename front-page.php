@@ -25,6 +25,7 @@
 				<span class="n"><?php echo $p[2]; ?></span>
 				<h3><?php echo esc_html($p[0]); ?></h3>
 				<p><?php echo esc_html($p[1]); ?></p>
+				<p class="pole-prix"><?php echo esc_html($p[3]); ?></p>
 				<span class="fleche">Découvrir <span aria-hidden="true">→</span></span>
 			</a>
 		<?php endforeach; ?>
