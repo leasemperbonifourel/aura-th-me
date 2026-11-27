@@ -280,3 +280,25 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .case{display:flex!important;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;line-height:1.45}
 .case input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--anthracite)}
 .newsletter .case a{color:var(--anthracite)}
+
+/* Frise complète : alternée sur grand écran */
+.frise-date{font:500 1.9rem/1 var(--titre);color:var(--rose);margin:0 0 8px}
+.frise-carte .fleche{display:inline-block;margin-top:10px;font-size:15px}
+@media (min-width:900px){
+	.frise-complete{max-width:1040px}
+	.frise-complete::before{left:50%;transform:translateX(-1px)}
+	.frise-complete li{grid-template-columns:1fr 64px 1fr;gap:28px;margin-bottom:8px}
+	.frise-complete li .frise-illu{grid-column:2;grid-row:1;align-self:start;margin-top:18px}
+	.frise-complete li .frise-carte{grid-row:1}
+	.frise-complete li:nth-child(odd) .frise-carte{grid-column:1;text-align:right}
+	.frise-complete li:nth-child(odd) .frise-carte .meta{justify-content:flex-end}
+	.frise-complete li:nth-child(even) .frise-carte{grid-column:3}
+	.frise-complete .filtres + .frise-complete{margin-top:40px}
+}
+.frise-complete li[hidden]{display:none}
+@media (min-width:900px){
+	.frise-complete li.pair .frise-carte{grid-column:3;text-align:left}
+	.frise-complete li.pair .frise-carte .meta{justify-content:flex-start}
+	.frise-complete li:not(.pair) .frise-carte{grid-column:1;text-align:right}
+	.frise-complete li:not(.pair) .frise-carte .meta{justify-content:flex-end}
+}
