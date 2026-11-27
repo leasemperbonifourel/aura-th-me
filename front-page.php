@@ -1,29 +1,55 @@
 <?php get_header();
 $accueil = get_queried_object(); ?>
-<section class="hero"><div class="wrap hero-grille">
+
+<section class="hero accueil-hero"><div class="wrap hero-grille">
 	<div class="hero-txt">
 		<h1>Bienvenue</h1>
 		<p class="signature">Prends un café ou une tisane ☕️</p>
-		<p class="intro">Ici, je partage mon parcours d'entrepreneuse, mes coups de cœur musique et culture, mes engagements et mes petits moments de douceur.</p>
-		<div class="boutons"><a class="btn bleu" href="<?php echo esc_url(lf_url('a-propos')); ?>">Me découvrir</a><a class="btn lign" href="<?php echo esc_url(lf_blog_url()); ?>">Lire le blog</a></div>
+		<p class="intro">Installe-toi confortablement. Ici, c'est mon petit cocon : un endroit doux où je partage ce qui me fait vibrer, ce que je construis et ce qui me tient à cœur.</p>
+		<div class="boutons"><a class="btn bleu" href="<?php echo esc_url(lf_url('a-propos')); ?>">Me découvrir</a></div>
 	</div>
 	<figure class="arche">
 		<?php if ($accueil && has_post_thumbnail($accueil)) echo get_the_post_thumbnail($accueil, 'lf-arche', ['alt' => 'Léa Fourels']); else echo '<span class="arche-vide">' . lf_logo() . '</span>'; ?>
 	</figure>
 </div></section>
 
-<section class="derniers"><div class="wrap">
-	<div class="titre-ligne"><h2>Derniers articles</h2><a class="fleche" href="<?php echo esc_url(lf_blog_url()); ?>">Tout le blog <span aria-hidden="true">→</span></a></div>
-	<?php $q = new WP_Query(['posts_per_page' => 3, 'ignore_sticky_posts' => true]);
-	if ($q->have_posts()) { echo '<div class="grille-art">'; while ($q->have_posts()) { $q->the_post(); echo lf_carte(); } echo '</div>'; wp_reset_postdata(); }
-	else echo '<p class="vide">Les premiers articles arrivent très bientôt. Inscris-toi à la newsletter pour ne rien manquer !</p>'; ?>
+<section class="mot"><div class="wrap etroit">
+	<p class="sur">Un petit mot</p>
+	<div class="lettre">
+		<p>Je m'appelle Léa, j'ai grandi en Ardèche, entre la musique, le cinéma et les livres.</p>
+		<p>Aujourd'hui, je suis graphiste, webdesigner et entrepreneuse. J'ai créé ce site pour garder une trace de mon chemin, partager mes coups de cœur et, peut-être, t'inspirer un peu.</p>
+		<p>Prends ton temps, fais comme chez toi.</p>
+	</div>
+	<p class="signe"><?php echo lf_logo(); ?></p>
 </div></section>
 
-<section class="rubriques-bloc"><div class="wrap">
-	<h2>Explorer par rubrique</h2>
-	<div class="tuiles-rub">
-		<?php $icos = ['Entrepreneuriat' => '✦', 'Musique & culture' => '♪', 'Engagements' => '♡', 'Lifestyle & cocon' => '☾'];
-		foreach (get_categories(['hide_empty' => false]) as $c) if (isset($icos[$c->name])) echo '<a class="tuile-rub" href="' . esc_url(get_category_link($c)) . '"><span aria-hidden="true">' . $icos[$c->name] . '</span>' . esc_html($c->name) . '</a>'; ?>
+<section class="univers"><div class="wrap">
+	<h2>Mon petit monde</h2>
+	<div class="univers-grille">
+		<?php
+		$u = [
+			'Entrepreneuriat' => ['✦', 'Entreprendre', 'Mon aventure de cheffe d\'entreprise, mes marques et les coulisses.'],
+			'Musique & culture' => ['♪', 'Musique & culture', 'Les chansons, les films et les livres qui m\'accompagnent.'],
+			'Engagements' => ['♡', 'Engagements', 'Les associations et les causes qui me tiennent à cœur.'],
+			'Lifestyle & cocon' => ['☾', 'Douceur du quotidien', 'Les petits rituels et les moments qui font du bien.'],
+		];
+		foreach ($u as $cat => $d) { $c = get_term_by('name', $cat, 'category'); $lien = $c ? get_category_link($c) : lf_blog_url(); ?>
+			<a class="carte-univers" href="<?php echo esc_url($lien); ?>"><span class="ico" aria-hidden="true"><?php echo $d[0]; ?></span><h3><?php echo esc_html($d[1]); ?></h3><p><?php echo esc_html($d[2]); ?></p></a>
+		<?php } ?>
 	</div>
 </div></section>
+
+<section class="citation-bande"><div class="wrap etroit">
+	<blockquote>« Si tu en as marre du salariat, tu prends tes affaires et tu te lances à ton compte, tu n'as rien à perdre. »</blockquote>
+	<p class="petit">La promesse qui a tout changé</p>
+</div></section>
+
+<section class="marques"><div class="wrap">
+	<h2>Ce que je construis</h2>
+	<div class="marques-grille">
+		<a class="carte-marque" href="https://ardeweb.fr" target="_blank" rel="noopener"><span class="sur">Graphisme &amp; web</span><h3>Ardéweb</h3><p>Mon atelier de création : sites internet, identités visuelles et objets publicitaires.</p><span class="fleche">Découvrir ↗</span></a>
+		<a class="carte-marque" href="https://women-liberty.fr" target="_blank" rel="noopener"><span class="sur">Parfums &amp; concept store</span><h3>Aura</h3><p>Des parfums d'inspiration à prix doux et une sélection de jolies pièces choisies avec soin.</p><span class="fleche">Découvrir ↗</span></a>
+	</div>
+</div></section>
+
 <?php get_footer();
