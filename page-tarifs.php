@@ -33,8 +33,8 @@ $objets = [
 
 <section class="page-tete"><div class="wrap">
 	<p class="sur">Tarifs 2026</p>
-	<h1>Nos tarifs, <em>en toute clarté.</em></h1>
-	<p class="intro">Des sites et des objets qui vous ressemblent. Chaque projet commence par un devis gratuit et personnalisé.</p>
+	<h1>Nos tarifs, <em>cartes sur table.</em></h1>
+	<p class="intro">Pas de mauvaise surprise : voici nos prix de départ. Chaque projet commence ensuite par un devis gratuit, fait sur mesure pour vous.</p>
 	<div class="sommaire"><a href="#sites">Sites internet</a><a href="#identite">Identité visuelle</a><a href="#suivi">Suivi &amp; maintenance</a><a href="#objets">Objets publicitaires</a><a href="#conditions">Conditions</a></div>
 </div></section>
 
@@ -100,7 +100,7 @@ $objets = [
 </div></section>
 
 <section id="conditions"><div class="wrap deux">
-	<div><p class="sur">Conditions</p><h2>Simple et transparent</h2></div>
+	<div><p class="sur">Conditions</p><h2>Simple, <em>et dit franchement</em></h2></div>
 	<ul class="liste">
 		<li>Devis gratuit et personnalisé</li>
 		<li>Acompte de 30 % à la commande, solde à la livraison</li>

@@ -9,16 +9,16 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 
 <section class="page-tete"><div class="wrap">
 	<p class="sur">Devis gratuit</p>
-	<h1>Composez votre projet, <em>voyez le prix en direct.</em></h1>
-	<p class="intro">En quatre étapes, choisissez ce dont vous avez besoin : l'estimation se calcule au fur et à mesure, d'après nos tarifs 2026.</p>
+	<h1>Racontez-nous votre projet, <em>on fait le calcul avec vous.</em></h1>
+	<p class="intro">Quatre petites étapes, et l'estimation se met à jour au fur et à mesure. Rien ne vous engage : c'est juste pour y voir clair, ensemble.</p>
 </div></section>
 
 <section><div class="wrap">
 <?php if ($envoi === 'ok') : ?>
 	<div id="formulaire" class="merci">
 		<?php echo '<img src="' . esc_url(get_template_directory_uri() . '/assets/ardeweb-monogramme.svg') . '" alt="" width="90">'; ?>
-		<h2>Merci, votre demande est bien partie.</h2>
-		<p>Vous allez recevoir le récapitulatif de votre estimation par e-mail. Nous revenons vers vous très vite avec un devis détaillé.</p>
+		<h2>Merci, c'est bien arrivé à l'atelier !</h2>
+		<p>Vous allez recevoir le récapitulatif de votre estimation par e-mail. On revient vers vous très vite, le temps de bien regarder votre projet.</p>
 		<?php if (($_GET['compte'] ?? '') === '1') : ?><p><strong>Votre espace client est créé :</strong> un e-mail vous permet de choisir votre mot de passe.</p><?php endif; ?>
 		<div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('espace-client')); ?>">Mon espace client</a><a class="btn lign" href="<?php echo esc_url(home_url('/')); ?>">Retour à l'accueil</a></div>
 	</div>
@@ -91,7 +91,7 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 				<label>Délai souhaité<select name="delai"><option value="">Pas d'urgence</option><option>Moins d'un mois</option><option>1 à 3 mois</option><option>Plus de 3 mois</option></select></label>
 				<label>Site actuel (facultatif)<input type="url" name="existant" placeholder="https://"></label>
 			</div>
-			<label>Votre projet<textarea name="message" placeholder="Votre activité, ce que vous souhaitez, vos idées, vos exemples préférés…"></textarea></label>
+			<label>Votre projet, en quelques mots<textarea name="message" placeholder="Ce que vous faites, ce dont vous rêvez, les sites ou les logos qui vous plaisent…"></textarea></label>
 		</fieldset>
 
 		<fieldset class="etape" data-etape="4">
@@ -105,12 +105,12 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 		<div class="config-nav">
 			<button type="button" class="btn lign" data-nav="prec">Précédent</button>
 			<button type="button" class="btn" data-nav="suiv">Suivant</button>
-			<button type="submit" class="btn" data-nav="envoyer">Envoyer ma demande</button>
+			<button type="submit" class="btn" data-nav="envoyer">Envoyer à l'atelier</button>
 		</div>
 	</form>
 
 	<aside class="recap" aria-live="polite">
-		<p class="sur">Votre estimation</p>
+		<p class="sur">Votre estimation</p><p class="recap-mot">On fait le compte au fur et à mesure.</p>
 		<ul class="recap-lignes"><li class="vide">Choisissez vos besoins pour voir l'estimation.</li></ul>
 		<p class="recap-total"><span>Total estimé</span><strong data-total>0 €</strong></p>
 		<p class="recap-mensuel" hidden><span>Puis</span><strong data-mensuel>0 € / mois</strong></p>

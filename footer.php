@@ -1,11 +1,11 @@
 </main>
 <section class="appel"><div class="wrap">
 	<div>
-		<p class="sur">Un projet ?</p>
-		<h2>Des sites et des objets <em>qui vous ressemblent.</em></h2>
+		<p class="sur">On en parle ?</p>
+		<h2>Un projet qui mijote ? <em>Venez nous le raconter.</em></h2>
 	</div>
 	<div class="boutons">
-		<a class="btn clair" href="<?php echo esc_url(aw_url('devis')); ?>">Demander un devis</a>
+		<a class="btn clair" href="<?php echo esc_url(aw_url('devis')); ?>">Raconter mon projet</a>
 		<a class="btn lign-clair" href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prendre rendez-vous</a>
 	</div>
 </div></section>
@@ -13,7 +13,7 @@
 	<div class="pied-haut">
 		<div>
 			<?php echo aw_logo(); ?>
-			<p>Création web, identité visuelle, objets publicitaires et accompagnement, depuis l'Ardèche. Une marque LFS &amp; CO.</p>
+			<p>Un atelier de création ardéchois : sites internet, logos, objets publicitaires et un coup de main quand il le faut. Une marque LFS &amp; CO.</p>
 		</div>
 		<div>
 			<h4>Prestations</h4>

@@ -8,7 +8,7 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AW_V', '3.0.0');
+define('AW_V', '3.1.0');
 define('AW_EMAIL', 'ardeweb@leafourelsandco.fr');
 define('AW_TEL', '06 85 19 07 62');
 define('AW_RDV', 'https://calendly.com/contact-leafourelsandco/prise-de-rendez-vous');
@@ -64,11 +64,29 @@ function aw_diagonale($cls = 'diagonale') {
 /* Pôles d'activité (utilisés sur plusieurs pages) */
 function aw_poles() {
 	return [
-		'creation-de-sites' => ['Création de sites', 'Sites vitrines, boutiques en ligne et refontes, pensés pour vos clients et faciles à faire vivre.', '01', 'À partir de 690 € TTC'],
-		'identite-visuelle' => ['Identité visuelle', 'Logo, charte graphique et supports imprimés : une image cohérente, de la carte de visite au site.', '02', 'À partir de 290 € TTC'],
-		'objets-publicitaires' => ['Objets publicitaires', 'Textile, goodies et supports personnalisés à vos couleurs, pour marquer les esprits.', '03', 'À partir de 0,60 € TTC l\'unité'],
-		'accompagnement' => ['Accompagnement', 'Hébergement, maintenance, référencement et réseaux sociaux : on reste à vos côtés après la mise en ligne.', '04', 'À partir de 49 € TTC / mois'],
+		'creation-de-sites' => ['Votre site internet', 'Une vitrine qui vous ressemble, ouverte jour et nuit, même quand le rideau est baissé.', '01', 'dès 690 € TTC'],
+		'identite-visuelle' => ['Votre identité visuelle', 'Un logo et des couleurs qu\'on reconnaît du premier coup d\'œil, de la devanture à la carte de visite.', '02', 'dès 290 € TTC'],
+		'objets-publicitaires' => ['Vos objets publicitaires', 'Des stylos, des sacs, des tee-shirts à votre nom : de petites choses qui voyagent loin.', '03', 'dès 0,60 € TTC l\'unité'],
+		'accompagnement' => ['L\'accompagnement', 'Après la mise en ligne, on ne disparaît pas : on veille sur votre site comme sur un jardin.', '04', 'dès 49 € TTC / mois'],
 	];
+}
+
+/* Illustration au trait : coteaux, faïsses, Rhône et soleil (brun et sable de la charte) */
+function aw_paysage() {
+	return '<svg class="trait-paysage" viewBox="0 0 480 560" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+		. '<rect x="0" y="0" width="480" height="560" fill="#FBF8F3"/>'
+		. '<circle cx="340" cy="150" r="58" fill="#D4B190" stroke="none"/>'
+		. '<path d="M-10 330 C 60 250, 120 230, 190 270 S 320 330, 380 250 S 470 200, 490 230" stroke="#995510" stroke-width="3"/>'
+		. '<path d="M-10 390 C 80 330, 160 320, 240 350 S 380 380, 490 310" stroke="#2A1D14" stroke-width="3"/>'
+		. '<g stroke="#995510" stroke-width="2"><path d="M40 300 q 40 -14 80 0"/><path d="M30 318 q 50 -16 100 0"/><path d="M60 282 q 30 -10 60 0"/>'
+		. '<path d="M300 288 q 34 -12 68 0"/><path d="M290 306 q 44 -14 88 0"/><path d="M315 270 q 24 -8 48 0"/></g>'
+		. '<g stroke="#2A1D14" stroke-width="2.2"><path d="M150 312 v-34"/><path d="M150 284 c -18 -4 -24 -22 -10 -32 c 2 -16 26 -18 30 -2 c 16 6 10 30 -8 30 z" fill="#F3EBE1"/>'
+		. '<path d="M420 300 v-28"/><path d="M420 278 c -14 -3 -18 -17 -8 -25 c 2 -12 20 -14 23 -2 c 12 5 8 23 -6 23 z" fill="#F3EBE1"/></g>'
+		. '<path d="M-10 470 C 90 430, 170 470, 250 450 S 400 420, 490 460" stroke="#D4B190" stroke-width="10"/>'
+		. '<path d="M-10 500 C 100 470, 190 505, 270 485 S 410 460, 490 495" stroke="#D4B190" stroke-width="4"/>'
+		. '<g stroke="#2A1D14" stroke-width="2"><path d="M210 214 v-30 h24 v30"/><path d="M204 186 l18 -14 l18 14"/><path d="M219 214 v-12 h6 v12"/></g>'
+		. '<path d="M95 120 q 10 -8 20 0 q 10 -8 20 0" stroke="#2A1D14" stroke-width="2"/><path d="M150 96 q 8 -6 16 0 q 8 -6 16 0" stroke="#2A1D14" stroke-width="2"/>'
+		. '</svg>';
 }
 
 /* Réalisations : contenu ajoutable depuis WordPress */
