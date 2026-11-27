@@ -327,6 +327,23 @@ add_action('init', function () {
 	update_option('aura_setup_priv', '1.0.2');
 }, 41);
 
+/* Passage au domaine définitif : dès la première visite réussie en HTTPS sur women-liberty.fr,
+   l'adresse du site bascule sur ce domaine (preuve que le domaine et le certificat fonctionnent). */
+define('AURA_DOMAINE', 'women-liberty.fr');
+add_action('init', function () {
+	$hote = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+	if ($hote !== AURA_DOMAINE && $hote !== 'www.' . AURA_DOMAINE) return;
+	$https = is_ssl() || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') || (($_SERVER['HTTP_CF_VISITOR'] ?? '') && strpos($_SERVER['HTTP_CF_VISITOR'], 'https') !== false);
+	if (!$https) return;
+	$cible = 'https://' . AURA_DOMAINE;
+	if (untrailingslashit(get_option('home')) === $cible) return;
+	update_option('home', $cible);
+	update_option('siteurl', $cible);
+	flush_rewrite_rules();
+	wp_safe_redirect($cible . (strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/'), 301);
+	exit;
+}, 1);
+
 /* Textes juridiques (modifiables ensuite dans l'éditeur de pages) */
 function aura_texte($quoi) {
 	$med = 'ANM Consommation, 25 allée Rose Dieng Kuntz, 75019 Paris — contact@anmconso.com — 01 58 64 00 05';
