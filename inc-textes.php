@@ -17,7 +17,7 @@ function lf_texte($q) {
 		. lf_txt_p('Du côté de ma mère, mes arrière-grands-parents et mes grands-oncles étaient agriculteurs, à la tête de leur exploitation. Du côté de mon père, mes grands-parents étaient commerçants.')
 		. lf_txt_p('Moi, j\'étais fatiguée du salariat et d\'un patron difficile. Le 1er janvier 2026, un drame personnel m\'a rappelé une promesse faite lors d\'un trajet en voiture :')
 		. '<!-- wp:quote --><blockquote class="wp-block-quote"><p>« Si tu en as marre du salariat, tu prends tes affaires et tu te lances à ton compte, tu n\'as rien à perdre. »</p></blockquote><!-- /wp:quote -->' . "\n"
-		. lf_txt_p('Un mois plus tard, je créais Ardéweb, puis Aura. Aujourd\'hui, je dirige ma propre entreprise, et j\'en suis fière.');
+		. lf_txt_p('Quelques jours plus tard, le 7 janvier 2026, je créais Ardéweb, puis Aura. Aujourd\'hui, je dirige ma propre entreprise, et j\'en suis fière.');
 	if ($q === 'mentions') return
 		lf_txt_h('Éditrice du site')
 		. lf_txt_p('Léa SEMPERBONI FOUREL — ' . LF_EMAIL . '<br>Directrice de la publication : Léa S. FOUREL')
@@ -62,3 +62,13 @@ add_action('init', function () {
 	flush_rewrite_rules();
 	update_option('lf_rgpd', '1');
 }, 40);
+
+/* Correctif : date de création d'Ardéweb dans l'article déjà créé */
+add_action('init', function () {
+	if (get_option('lf_fix_ardeweb') === '1') return;
+	$p = get_page_by_path('lentreprenariat-et-moi', OBJECT, 'post');
+	if ($p && strpos($p->post_content, 'Un mois plus tard, je créais Ardéweb') !== false) {
+		wp_update_post(['ID' => $p->ID, 'post_content' => str_replace('Un mois plus tard, je créais Ardéweb', 'Quelques jours plus tard, le 7 janvier 2026, je créais Ardéweb', $p->post_content)]);
+	}
+	update_option('lf_fix_ardeweb', '1');
+}, 41);
