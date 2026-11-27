@@ -4,6 +4,11 @@
  */
 defined('ABSPATH') || exit;
 
+// Derrière le CDN Hostinger, le HTTPS est signalé par un en-tête : on le transmet à WordPress (évite les boucles de redirection)
+if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '') === 'on') && empty($_SERVER['HTTPS'])) {
+	$_SERVER['HTTPS'] = 'on';
+}
+
 define('AURA_V', '1.0.0');
 define('AURA_EMAIL', 'contact@leafourelsandco.fr');
 define('AURA_TEL', '06 85 19 07 62');
