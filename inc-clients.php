@@ -367,7 +367,7 @@ function aw_devis_interactif() {
 		update_post_meta($id, '_aw_statut', 'recu');
 	}
 	wp_mail(AW_EMAIL, "[Ardéweb] Nouvelle demande de devis — $nom", "Nom : $nom\nE-mail : $email\n\n" . $detail . "\nÀ retrouver dans WordPress → Devis.", ['Reply-To: ' . $nom . ' <' . $email . '>']);
-	wp_mail($email, 'Ardéweb — votre demande de devis', "Bonjour $nom,\n\nMerci pour votre demande. Voici le récapitulatif de votre estimation :\n\n" . $detail . "\nCette estimation est indicative : nous revenons vers vous très vite avec un devis détaillé.\n" . ($uid ? "\nVous pouvez suivre votre demande dans votre espace client : " . aw_url('espace-client') . "\n" : '') . "\nÀ très bientôt,\nArdéweb — " . AW_TEL);
+	wp_mail($email, 'Ardéweb — votre demande de devis', "Bonjour $nom,\n\nMerci pour votre demande. Voici le récapitulatif de votre estimation :\n\n" . $detail . "\nCette estimation est indicative : nous revenons vers vous très vite avec un devis détaillé.\nAprès validation du devis, un acompte de 30 % du montant est demandé, le solde étant réglé à la livraison.\n" . ($uid ? "\nVous pouvez suivre votre demande dans votre espace client : " . aw_url('espace-client') . "\n" : '') . "\nÀ très bientôt,\nArdéweb — " . AW_TEL);
 	wp_safe_redirect(add_query_arg(['envoi' => 'ok', 'compte' => $nouveau ? '1' : '0'], $retour) . '#formulaire'); exit;
 }
 

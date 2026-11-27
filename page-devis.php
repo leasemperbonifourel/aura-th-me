@@ -18,7 +18,7 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 	<div id="formulaire" class="merci">
 		<?php echo '<img src="' . esc_url(get_template_directory_uri() . '/assets/ardeweb-monogramme.svg') . '" alt="" width="90">'; ?>
 		<h2>Merci, c'est bien arrivé à l'atelier !</h2>
-		<p>Vous allez recevoir le récapitulatif de votre estimation par e-mail. On revient vers vous très vite, le temps de bien regarder votre projet.</p>
+		<p>Vous allez recevoir le récapitulatif de votre estimation par e-mail. On revient vers vous très vite, le temps de bien regarder votre projet. Après validation du devis, un acompte de 30 % du montant est demandé.</p>
 		<?php if (($_GET['compte'] ?? '') === '1') : ?><p><strong>Votre espace client est créé :</strong> un e-mail vous permet de choisir votre mot de passe.</p><?php endif; ?>
 		<div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('espace-client')); ?>">Mon espace client</a><a class="btn lign" href="<?php echo esc_url(home_url('/')); ?>">Retour à l'accueil</a></div>
 	</div>
@@ -115,6 +115,7 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 		<p class="recap-total"><span>Total estimé</span><strong data-total>0 €</strong></p>
 		<p class="recap-mensuel" hidden><span>Puis</span><strong data-mensuel>0 € / mois</strong></p>
 		<p class="petit">Prix TTC, TVA non applicable (art. 293 B du CGI). Estimation indicative : le devis définitif est établi après échange, gratuitement et sans engagement.</p>
+		<p class="acompte">Après validation du devis, un acompte de 30 % du montant est demandé. Le solde est réglé à la livraison.</p>
 		<p class="petit">Vous préférez en parler ? <a href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prenez rendez-vous</a> ou appelez le <a href="tel:+33685190762"><?php echo AW_TEL; ?></a>.</p>
 	</aside>
 	</div>

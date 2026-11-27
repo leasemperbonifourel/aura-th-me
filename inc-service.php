@@ -67,7 +67,7 @@ get_header(); ?>
 </div></section>
 
 <section class="fond"><div class="wrap deux">
-	<div><p class="sur">Toujours compris</p><h2>Ce qu'on fait <em>à chaque fois</em></h2><p>Et toujours un devis détaillé, gratuit et sans engagement, avant de commencer.</p><div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('tarifs')); ?>">Voir les tarifs</a></div></div>
+	<div><p class="sur">Toujours compris</p><h2>Ce qu'on fait <em>à chaque fois</em></h2><p>Et toujours un devis détaillé, gratuit et sans engagement, avant de commencer.</p><p class="acompte">Après validation du devis, un acompte de 30 % du montant est demandé.</p><div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('tarifs')); ?>">Voir les tarifs</a></div></div>
 	<ul class="liste"><?php foreach ($s['inclus'] as $i) echo '<li>' . esc_html($i) . '</li>'; ?></ul>
 </div></section>
 

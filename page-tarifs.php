@@ -103,7 +103,7 @@ $objets = [
 	<div><p class="sur">Conditions</p><h2>Simple, <em>et dit franchement</em></h2></div>
 	<ul class="liste">
 		<li>Devis gratuit et personnalisé</li>
-		<li>Acompte de 30 % à la commande, solde à la livraison</li>
+		<li><strong>Après validation du devis, un acompte de 30 % du montant est demandé</strong> ; le solde est réglé à la livraison</li>
 		<li>Tarifs valables jusqu'au 31 décembre 2026</li>
 		<li>Tous les prix sont indiqués TTC (TVA non applicable, article 293 B du CGI)</li>
 	</ul>

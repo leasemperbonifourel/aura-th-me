@@ -85,7 +85,7 @@ $u = wp_get_current_user(); ?>
 				<?php else : ?><p>Nos coordonnées bancaires figurent sur chaque facture. Indiquez le numéro de facture en référence du virement.</p><?php endif; ?>
 			</div>
 		</div>
-		<p class="petit">Acompte de 30 % à la commande, solde à la livraison. Une question sur une facture ? <a href="mailto:<?php echo AW_EMAIL; ?>"><?php echo AW_EMAIL; ?></a> · <?php echo AW_TEL; ?></p>
+		<p class="acompte">Après validation du devis, un acompte de 30 % du montant est demandé ; le solde est réglé à la livraison.</p><p class="petit"> Une question sur une facture ? <a href="mailto:<?php echo AW_EMAIL; ?>"><?php echo AW_EMAIL; ?></a> · <?php echo AW_TEL; ?></p>
 	</div>
 
 	<div class="bloc-espace compte">

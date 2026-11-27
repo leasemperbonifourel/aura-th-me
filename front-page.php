@@ -40,7 +40,7 @@
 	<h2>De la première idée <em>aux fichiers finaux</em></h2>
 	<ol class="chemin">
 		<li><span class="n">1</span><strong>Le brief</strong>On échange sur votre activité, vos clients, vos goûts et vos contraintes : c'est la base de tout le travail graphique.</li>
-		<li><span class="n">2</span><strong>Le devis et les pistes</strong>Un devis détaillé, puis les premières pistes : planches d'inspiration, croquis, palettes de couleurs.</li>
+		<li><span class="n">2</span><strong>Le devis et les pistes</strong>Un devis détaillé. Après validation du devis, un acompte de 30 % du montant est demandé, puis on lance les premières pistes : planches d'inspiration, croquis, palettes de couleurs.</li>
 		<li><span class="n">3</span><strong>Les maquettes</strong>On affine ensemble, aller-retour après aller-retour, jusqu'à la version qui vous ressemble vraiment.</li>
 		<li><span class="n">4</span><strong>La livraison</strong>Site en ligne, fichiers HD et vectoriels, bons à tirer validés : vous repartez avec tout, et on reste joignable.</li>
 	</ol>
