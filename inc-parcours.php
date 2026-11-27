@@ -11,7 +11,7 @@ function lf_etapes() {
 		['2017 – 2019', 'scolaire', 'Le lycée', 'L\'école n\'a pas été un long fleuve tranquille : je termine ma scolarité à la maison.', 'livre', '', false],
 		['2020', 'scolaire', 'Formation de webdesigner-graphiste', 'Formation qualifiante avec OpenClassrooms : je fais de ma passion pour l\'image et le web un vrai métier.', 'livre', '', true],
 		['2022 – 2025', 'pro', 'Salariée et intérimaire', 'Plusieurs années d\'expériences en entreprise, qui m\'ont beaucoup appris sur ce que je voulais… et ne voulais plus.', 'entreprendre', '', false],
-		['Plus tard', 'engagement', 'Je rejoins ENDOFRANCE', 'Après mon diagnostic d\'endométriose, je m\'engage pour soutenir celles qui vivent avec cette maladie.', 'engagements', '', false],
+		['2024', 'engagement', 'Je rejoins ENDOFRANCE', 'Après mon diagnostic d\'endométriose, je m\'engage pour soutenir celles qui vivent avec cette maladie.', 'engagements', '', false],
 		['1er janvier 2026', 'perso', 'Le déclic', 'Un drame personnel me rappelle une promesse faite en voiture : me lancer à mon compte.', 'cocon', '', true],
 		['Février 2026', 'pro', 'Naissance d\'Ardéweb', 'Mon atelier de graphisme et de webdesign voit le jour.', 'entreprendre', '', true],
 		['2026', 'pro', 'Aura, puis LFS & CO', 'Ma marque de parfums et de concept store rejoint Ardéweb au sein de mon groupe, LFS & CO. Théo me rejoint dans l\'aventure.', 'entreprendre', '', false],

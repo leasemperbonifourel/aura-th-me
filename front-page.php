@@ -9,7 +9,7 @@ $accueil = get_queried_object(); ?>
 		<div class="boutons"><a class="btn bleu" href="<?php echo esc_url(lf_url('a-propos')); ?>">Me découvrir</a></div>
 	</div>
 	<figure class="arche">
-		<?php echo ($accueil && has_post_thumbnail($accueil)) ? get_the_post_thumbnail($accueil, 'lf-arche', ['alt' => 'Léa Fourels']) : lf_photo('lea-accueil.jpg', 'Léa Fourels'); ?>
+		<span class="arche-illu"><?php echo lf_illu('tasse', 'illu'); ?><?php echo lf_illu('brin', 'illu arche-brin'); ?></span>
 	</figure>
 </div></section>
 
