@@ -316,9 +316,33 @@ add_action('init', function () {
 	update_option('aura_setup_fr', '1.0.1');
 }, 40);
 
+/* Correctif 1.0.2 : politique de confidentialité en français */
+add_action('init', function () {
+	if (get_option('aura_setup_priv') === '1.0.2') return;
+	$priv = (int) get_option('wp_page_for_privacy_policy');
+	if ($priv && get_post($priv)) {
+		wp_update_post(['ID' => $priv, 'post_title' => 'Politique de confidentialité', 'post_name' => 'politique-de-confidentialite', 'post_status' => 'publish', 'post_content' => aura_texte('confidentialite')]);
+	}
+	flush_rewrite_rules();
+	update_option('aura_setup_priv', '1.0.2');
+}, 41);
+
 /* Textes juridiques (modifiables ensuite dans l'éditeur de pages) */
 function aura_texte($quoi) {
 	$med = 'ANM Consommation, 25 allée Rose Dieng Kuntz, 75019 Paris — contact@anmconso.com — 01 58 64 00 05';
+	if ($quoi === 'confidentialite') {
+		return '<!-- wp:paragraph --><p>Le responsable du traitement est Léa SEMPERBONI FOUREL (Léa FOURELS &amp; CO), 11 rue du Vigneau, 07300 Saint-Jean-de-Muzols — ' . AURA_EMAIL . '.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2>Les données que nous recueillons</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Nom, coordonnées, adresse de livraison, historique de commandes et points de fidélité, ainsi que les informations que vous indiquez dans nos formulaires (Mallette Voyageuse, liste des parfums).</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2>Pourquoi</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Pour traiter vos demandes et vos commandes, gérer votre espace client et votre fidélité, et respecter nos obligations comptables. Les paiements en ligne sont traités directement par nos prestataires de paiement sécurisé : nous n\'avons jamais accès à vos coordonnées bancaires.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2>Combien de temps</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Les données de compte sont conservées tant que le compte est actif, puis 3 ans sans activité. Les factures sont conservées 10 ans, comme l\'impose la loi. Les demandes envoyées par formulaire sont conservées 3 ans au plus.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2>Vos droits</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Vous pouvez demander l\'accès, la rectification, la suppression ou la portabilité de vos données, ou vous opposer à leur traitement, en écrivant à ' . AURA_EMAIL . '. Vous pouvez aussi saisir la CNIL (www.cnil.fr). Vos données ne sont ni cédées ni vendues.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2>Cookies</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Seuls les cookies nécessaires au fonctionnement du site (panier, connexion à l\'espace client) sont utilisés. Aucun cookie de suivi ou publicitaire.</p><!-- /wp:paragraph -->';
+	}
 	if ($quoi === 'mentions') {
 		return '<!-- wp:heading --><h2>Éditeur du site</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Aura, marque de Léa FOURELS &amp; CO (LFS &amp; CO) — entreprise individuelle de Léa SEMPERBONI FOUREL<br>11 rue du Vigneau, 07300 Saint-Jean-de-Muzols<br>Immatriculée au RCS d\'Aubenas — SIRET 995 067 261 00025<br>TVA non applicable, article 293 B du CGI. Tous les prix sont indiqués TTC.<br>Contact : ' . AURA_EMAIL . ' · ' . AURA_TEL . '<br>Directrice de la publication : Léa S. FOUREL</p><!-- /wp:paragraph -->
