@@ -4,7 +4,7 @@
 defined('ABSPATH') || exit;
 function lf_etapes() {
 	return [
-		['1999', 'perso', 'Naissance en Ardèche', 'Je vois le jour en septembre 1999 en Ardèche. Je grandis dans une famille modeste, élevée en grande partie par ma grand-mère.', 'maison', '', true],
+		['1999', 'perso', 'Naissance en Ardèche', 'Je vois le jour en septembre 1999 en Ardèche. Je grandis dans une famille modeste, élevée en grande partie par ma grand-mère.', 'maison', 'bebe-1999.jpg', true],
 		['Enfance', 'perso', 'L\'art, la musique, le cinéma, les livres', 'Mes premières passions, celles qui ne m\'ont jamais quittée.', 'musique', 'enfance.jpg', false],
 		['2005', 'perso', 'Je deviens grande sœur', 'Naissance de mon petit frère Théo, que je vois grandir avec beaucoup de tendresse.', 'engagements', '', false],
 		['À 16 ans', 'engagement', 'Bénévole à l\'Association Grégory Lemarchal', 'J\'y apprends la valeur du temps donné aux autres, sans rien attendre en retour.', 'engagements', '', true],
