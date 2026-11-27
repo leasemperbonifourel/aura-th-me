@@ -107,3 +107,22 @@ add_action('init', function () {
 	}
 	update_option('aw_legal', '2');
 }, 36);
+
+/* Icônes des moyens de paiement */
+function aw_icone_paiement($k) {
+	$s = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+	$i = [
+		'cb' => '<svg viewBox="0 0 32 24" ' . $s . '><rect x="2" y="3" width="28" height="18" rx="3"/><path d="M2 9h28"/><path d="M6 16h6"/><rect x="22" y="13.5" width="4.5" height="4" rx="1"/></svg>',
+		'virement' => '<svg viewBox="0 0 32 24" ' . $s . '><path d="M4 9 16 3l12 6"/><path d="M5 9h22"/><path d="M8 11v7M13 11v7M19 11v7M24 11v7"/><path d="M4 21h24"/></svg>',
+		'sepa' => '<svg viewBox="0 0 32 24" ' . $s . '><path d="M9 6h16l-3-3"/><path d="M23 18H7l3 3"/><path d="M19 9.4a4 4 0 1 0 0 5.2"/><path d="M12.5 11h5M12.5 13h5"/></svg>',
+	];
+	return $i[$k] ?? '';
+}
+function aw_icones_paiement($cls = 'icones-paiement') {
+	$h = '<ul class="' . esc_attr($cls) . '" aria-label="Moyens de paiement acceptés">';
+	foreach (['cb' => 'Carte bancaire', 'virement' => 'Virement bancaire', 'sepa' => 'Prélèvement SEPA'] as $k => $l) {
+		$h .= '<li title="' . esc_attr($l) . '">' . aw_icone_paiement($k) . '<span class="sr">' . esc_html($l) . '</span></li>';
+	}
+	$h .= '<li class="ic-alma" title="3× sans frais avec Alma"><span class="x3" aria-hidden="true">3×</span><img src="' . esc_url(get_template_directory_uri() . '/assets/alma.png') . '" alt="" width="44" height="12"><span class="sr">Paiement en 3 fois sans frais avec Alma</span></li>';
+	return $h . '</ul>';
+}

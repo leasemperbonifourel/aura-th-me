@@ -76,11 +76,11 @@ $u = wp_get_current_user(); ?>
 	<div id="paiement" class="bloc-espace">
 		<h2>Modes de paiement</h2>
 		<div class="paiements">
-			<?php if ($stripe) : ?><div class="carte"><h3>Carte bancaire en ligne</h3><p>Réglez une facture en un clic avec le bouton « Payer par carte » : paiement sécurisé par Stripe, Ardéweb n'a jamais accès à vos coordonnées bancaires.</p></div><?php endif; ?>
-			<div class="carte"><h3>Lien de paiement</h3><p>Quand une facture comporte un lien de paiement, cliquez sur « Lien de paiement » pour régler par carte sur une page sécurisée.</p></div>
-			<div class="carte"><h3>Prélèvement SEPA</h3><p>Idéal pour les formules de suivi mensuelles : vous signez un mandat une fois, et les échéances sont prélevées automatiquement. Demandez-le nous par e-mail.</p></div>
+			<?php if ($stripe) : ?><div class="carte"><span class="ic-carte" aria-hidden="true"><?php echo aw_icone_paiement('cb'); ?></span><h3>Carte bancaire en ligne</h3><p>Réglez une facture en un clic avec le bouton « Payer par carte » : paiement sécurisé par Stripe, Ardéweb n'a jamais accès à vos coordonnées bancaires.</p></div><?php endif; ?>
+			<div class="carte"><span class="ic-carte" aria-hidden="true"><?php echo aw_icone_paiement('cb'); ?></span><h3>Lien de paiement</h3><p>Quand une facture comporte un lien de paiement, cliquez sur « Lien de paiement » pour régler par carte sur une page sécurisée.</p></div>
+			<div class="carte"><span class="ic-carte" aria-hidden="true"><?php echo aw_icone_paiement('sepa'); ?></span><h3>Prélèvement SEPA</h3><p>Idéal pour les formules de suivi mensuelles : vous signez un mandat une fois, et les échéances sont prélevées automatiquement. Demandez-le nous par e-mail.</p></div>
 			<div class="carte"><h3>3× sans frais <img class="logo-alma" src="<?php echo esc_url(get_template_directory_uri() . '/assets/alma.png'); ?>" alt="avec Alma" width="60" height="16"></h3><p>Réglez votre projet en trois fois, sans frais, par carte bancaire. Sur demande, on vous envoie votre lien Alma (sous réserve d'acceptation par Alma).</p></div>
-			<div class="carte"><h3>Virement bancaire</h3>
+			<div class="carte"><span class="ic-carte" aria-hidden="true"><?php echo aw_icone_paiement('virement'); ?></span><h3>Virement bancaire</h3>
 				<?php if (get_option('aw_rib_iban')) : ?>
 					<dl class="rib"><?php foreach (['aw_rib_titulaire' => 'Titulaire', 'aw_rib_iban' => 'IBAN', 'aw_rib_bic' => 'BIC', 'aw_rib_banque' => 'Banque'] as $k => $l) if (get_option($k)) echo '<dt>' . $l . '</dt><dd>' . esc_html(get_option($k)) . '</dd>'; ?></dl>
 					<p class="petit">Indiquez le numéro de facture en référence du virement.</p>

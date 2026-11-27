@@ -20,7 +20,7 @@
 		</div>
 	</div>
 	<div class="pied-milieu">
-		<p class="petit">Paiement par carte bancaire, virement, prélèvement SEPA ou en 3× sans frais avec <img class="logo-alma" src="<?php echo esc_url(get_template_directory_uri() . '/assets/alma.png'); ?>" alt="Alma" width="44" height="12">.</p>
+		<?php echo aw_icones_paiement(); ?>
 		<p class="region"><span>Avec le soutien de</span><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/region-aura.png'); ?>" alt="La Région Auvergne-Rhône-Alpes" width="137" height="32"></p>
 	</div>
 	<div class="bas">

@@ -479,3 +479,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 	.chemin .n{top:2px}
 	.pied-haut{grid-template-columns:1fr}
 }
+/* Icônes de paiement */
+.icones-paiement{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+.icones-paiement li{display:grid;place-items:center;height:40px;min-width:56px;padding:0 10px;background:#fff;border:1px solid var(--filet);border-radius:var(--radius-doux);color:var(--cafe);max-width:none}
+.icones-paiement svg{width:30px;height:22px}
+.icones-paiement .ic-alma{display:flex;gap:6px}
+.icones-paiement .x3{font:700 13px/1 var(--sans);color:#FA5022}
+.icones-paiement .ic-alma img{height:12px;width:auto}
+.icones-paiement.clair li{background:transparent;border-color:rgba(212,177,144,.45);color:var(--sable)}
+.recap .icones-paiement{margin-top:var(--space-2)}
+.li-icones{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.li-icones > span{margin-right:4px}
+.ic-carte{display:block;color:var(--brun);margin-bottom:10px}
+.ic-carte svg{width:38px;height:28px}
