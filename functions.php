@@ -64,10 +64,10 @@ function aw_diagonale($cls = 'diagonale') {
 /* Pôles d'activité (utilisés sur plusieurs pages) */
 function aw_poles() {
 	return [
-		'creation-de-sites' => ['Votre site internet', 'Une vitrine qui vous ressemble, ouverte jour et nuit, même quand le rideau est baissé.', '01', 'dès 690 € TTC'],
-		'identite-visuelle' => ['Votre identité visuelle', 'Un logo et des couleurs qu\'on reconnaît du premier coup d\'œil, de la devanture à la carte de visite.', '02', 'dès 290 € TTC'],
-		'objets-publicitaires' => ['Vos objets publicitaires', 'Des stylos, des sacs, des tee-shirts à votre nom : de petites choses qui voyagent loin.', '03', 'dès 0,60 € TTC l\'unité'],
-		'accompagnement' => ['L\'accompagnement', 'Après la mise en ligne, on ne disparaît pas : on veille sur votre site comme sur un jardin.', '04', 'dès 49 € TTC / mois'],
+		'creation-de-sites' => ['Votre site internet', 'Webdesign sur mesure, maquettes, intégration et mise en ligne : un site clair, rapide et lisible sur téléphone.', '01', 'dès 690 € TTC'],
+		'identite-visuelle' => ['Votre identité visuelle', 'Logo, palette de couleurs, typographies et charte graphique : une image cohérente sur tous vos supports.', '02', 'dès 290 € TTC'],
+		'objets-publicitaires' => ['Vos objets publicitaires', 'Préparation des fichiers, choix des marquages, bon à tirer : votre logo bien imprimé, sur le bon support.', '03', 'dès 0,60 € TTC l\'unité'],
+		'accompagnement' => ['L\'accompagnement', 'Hébergement, maintenance, mises à jour et retouches graphiques, après la mise en ligne.', '04', 'dès 49 € TTC / mois'],
 	];
 }
 

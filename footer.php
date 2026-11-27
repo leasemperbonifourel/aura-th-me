@@ -2,7 +2,7 @@
 <section class="appel"><div class="wrap">
 	<div>
 		<p class="sur">On en parle ?</p>
-		<h2>Un projet qui mijote ? <em>Venez nous le raconter.</em></h2>
+		<h2>Un projet de site ou de logo ? <em>Parlons-en.</em></h2>
 	</div>
 	<div class="boutons">
 		<a class="btn clair" href="<?php echo esc_url(aw_url('devis')); ?>">Raconter mon projet</a>
@@ -13,7 +13,7 @@
 	<div class="pied-haut">
 		<div>
 			<?php echo aw_logo(); ?>
-			<p>Un atelier de création ardéchois : sites internet, logos, objets publicitaires et un coup de main quand il le faut. Une marque LFS &amp; CO.</p>
+			<p>Atelier de graphisme et de webdesign en Ardèche : sites internet, identités visuelles, objets publicitaires. Une marque LFS &amp; CO.</p>
 		</div>
 		<div>
 			<h4>Prestations</h4>
