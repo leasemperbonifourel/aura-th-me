@@ -1,33 +1,112 @@
 <?php get_header();
-$formules = [
-	['Site vitrine', 'Pour présenter votre activité', ['Les pages essentielles de votre activité','Formulaire de contact', 'Lisible sur mobile', 'Bases du référencement'], false],
-	['Boutique en ligne', 'Pour vendre sur internet', ['Catalogue produits', 'Paiement sécurisé', 'Espace client', 'Gestion des commandes'], true],
-	['Identité visuelle', 'Pour une image cohérente', ['Logo et déclinaisons', 'Charte graphique', 'Cartes de visite', 'Fichiers prêts à imprimer'], false],
-	['Objets publicitaires', 'Pour marquer les esprits', ['Conseil et sélection', 'Préparation du marquage', 'Bon à tirer', 'Suivi de fabrication'], false],
-	['Accompagnement', 'Pour un site toujours à jour', ['Hébergement & domaine', 'Mises à jour et sauvegardes', 'Petites modifications', 'Assistance'], false],
-	['Sur mesure', 'Pour les projets particuliers', ['Fonctions spécifiques', 'Plusieurs prestations combinées', 'Planning dédié', 'Un seul interlocuteur'], false],
+$devis = function ($besoin) { return esc_url(add_query_arg('besoin', rawurlencode($besoin), aw_url('devis'))) . '#formulaire'; };
+$sites = [
+	['Page unique', '690 €', 'Livrée en 1 à 2 semaines', ['Une page de présentation', 'Adaptée au mobile', 'Formulaire de contact', 'Mise en ligne incluse'], false, 'Site vitrine'],
+	['Site vitrine', '1 490 €', 'Jusqu\'à 5 pages', ['Design à vos couleurs', 'Référencement de base', 'Mentions légales et RGPD', 'Prise en main expliquée'], true, 'Site vitrine'],
+	['Site pro', '2 790 €', 'Jusqu\'à 10 pages', ['Tout le site vitrine', 'Blog ou actualités', 'Référencement approfondi', 'Statistiques de visites'], false, 'Site vitrine'],
+];
+$sites_plus = [
+	['Boutique en ligne', 'Shopify ou WooCommerce, jusqu\'à 50 produits', 'dès 3 990 €'],
+	['Refonte d\'un site existant', 'Nouveau design, contenus repris', 'dès 990 €'],
+	['Page supplémentaire', '', '150 €'],
+	['Rédaction des textes', 'Par page', '90 €'],
+];
+$identite = [
+	['Logo', '590 €', '3 pistes, 2 allers-retours, fichiers HD et vectoriels', false],
+	['Logo + charte', '1 490 €', 'Logo, couleurs, typographies, règles d\'usage', true],
+	['Kit réseaux', '290 €', 'Bannières, photo de profil, 6 modèles de publication', false],
+];
+$suivi = [
+	['Essentiel', '49 €', '/ mois', ['Hébergement et nom de domaine', 'Mises à jour de sécurité', 'Sauvegardes chaque semaine'], false],
+	['Sérénité', '129 €', '/ mois', ['Tout l\'Essentiel, sauvegardes quotidiennes', '1 h de modifications par mois', 'Rapport de visites mensuel'], true],
+];
+$objets = [
+	['Stylo plastique', 'Impression 1 couleur', '250 ex.', '0,60 €'],
+	['Stylo métal', 'Gravure laser', '100 ex.', '2,40 €'],
+	['Tote bag coton', 'Impression 1 couleur', '100 ex.', '3,50 €'],
+	['Mug céramique', 'Impression couleur', '50 ex.', '4,90 €'],
+	['Clé USB 8 Go', 'Gravure laser', '50 ex.', '5,90 €'],
+	['T-shirt coton', 'Impression cœur ou dos', '25 ex.', '8,90 €'],
+	['Gourde inox', 'Gravure laser', '50 ex.', '9,90 €'],
+	['Polo', 'Broderie cœur', '20 ex.', '17,90 €'],
 ]; ?>
 
 <section class="page-tete"><div class="wrap">
-	<p class="sur">Formules</p>
-	<h1>Chaque projet est unique, <em>chaque devis aussi.</em></h1>
-	<p class="intro">Nous établissons un devis détaillé, gratuit et sans engagement, adapté à votre projet et à votre budget.</p>
+	<p class="sur">Tarifs 2026</p>
+	<h1>Nos tarifs, <em>en toute clarté.</em></h1>
+	<p class="intro">Des sites et des objets qui vous ressemblent. Chaque projet commence par un devis gratuit et personnalisé.</p>
+	<div class="sommaire"><a href="#sites">Sites internet</a><a href="#identite">Identité visuelle</a><a href="#suivi">Suivi &amp; maintenance</a><a href="#objets">Objets publicitaires</a><a href="#conditions">Conditions</a></div>
 </div></section>
 
-<section><div class="wrap">
+<section id="sites"><div class="wrap">
+	<p class="sur">Création web</p><h2>Sites internet</h2>
 	<div class="formules">
-		<?php foreach ($formules as $f) : ?>
-			<div class="formule<?php echo $f[3] ? ' phare' : ''; ?>">
-				<?php if ($f[3]) echo '<span class="etiquette">Le plus demandé</span>'; ?>
+		<?php foreach ($sites as $f) : ?>
+			<div class="formule<?php echo $f[4] ? ' phare' : ''; ?>">
+				<?php if ($f[4]) echo '<span class="etiquette">Le plus demandé</span>'; ?>
 				<h3><?php echo esc_html($f[0]); ?></h3>
-				<p class="sous"><?php echo esc_html($f[1]); ?></p>
-				<p class="prix">Sur devis</p>
-				<ul class="liste"><?php foreach ($f[2] as $l) echo '<li>' . esc_html($l) . '</li>'; ?></ul>
-				<a class="btn<?php echo $f[3] ? '' : ' lign'; ?>" href="<?php echo esc_url(add_query_arg('besoin', rawurlencode($f[0]), aw_url('devis'))); ?>#formulaire">Demander un devis</a>
+				<p class="prix"><?php echo esc_html($f[1]); ?></p>
+				<p class="sous"><?php echo esc_html($f[2]); ?></p>
+				<ul class="liste"><?php foreach ($f[3] as $l) echo '<li>' . esc_html($l) . '</li>'; ?></ul>
+				<a class="btn<?php echo $f[4] ? '' : ' lign'; ?>" href="<?php echo $devis($f[5]); ?>">Demander un devis</a>
 			</div>
 		<?php endforeach; ?>
 	</div>
-	<p class="petit centre note">TVA non applicable, article 293 B du CGI.</p>
+	<div class="grille-prix">
+		<?php foreach ($sites_plus as $l) : ?>
+			<div class="ligne-prix"><div><strong><?php echo esc_html($l[0]); ?></strong><?php if ($l[1]) echo '<span>' . esc_html($l[1]) . '</span>'; ?></div><span class="montant"><?php echo esc_html($l[2]); ?></span></div>
+		<?php endforeach; ?>
+	</div>
+</div></section>
+
+<section id="identite" class="fond"><div class="wrap">
+	<p class="sur">Identité visuelle</p><h2>Votre image, de A à Z</h2>
+	<div class="formules">
+		<?php foreach ($identite as $f) : ?>
+			<div class="formule<?php echo $f[3] ? ' phare' : ''; ?>">
+				<h3><?php echo esc_html($f[0]); ?></h3>
+				<p class="prix"><?php echo esc_html($f[1]); ?></p>
+				<p class="sous"><?php echo esc_html($f[2]); ?></p>
+				<a class="btn<?php echo $f[3] ? '' : ' lign'; ?>" href="<?php echo $devis('Identité visuelle'); ?>">Demander un devis</a>
+			</div>
+		<?php endforeach; ?>
+	</div>
+</div></section>
+
+<section id="suivi"><div class="wrap">
+	<p class="sur">Suivi et maintenance</p><h2>Votre site, entre de bonnes mains</h2>
+	<div class="formules deux-col">
+		<?php foreach ($suivi as $f) : ?>
+			<div class="formule<?php echo $f[4] ? ' phare' : ''; ?>">
+				<h3><?php echo esc_html($f[0]); ?></h3>
+				<p class="prix"><?php echo esc_html($f[1]); ?> <small><?php echo esc_html($f[2]); ?></small></p>
+				<ul class="liste"><?php foreach ($f[3] as $l) echo '<li>' . esc_html($l) . '</li>'; ?></ul>
+				<a class="btn<?php echo $f[4] ? '' : ' lign'; ?>" href="<?php echo $devis('Accompagnement'); ?>">Choisir <?php echo esc_html($f[0]); ?></a>
+			</div>
+		<?php endforeach; ?>
+	</div>
+	<p class="petit note">Modifications hors forfait : 60 € de l'heure · engagement 12 mois, résiliable avec 1 mois de préavis.</p>
+</div></section>
+
+<section id="objets" class="fond"><div class="wrap">
+	<p class="sur">Objets publicitaires</p><h2>Votre marque, <em>en main</em></h2>
+	<p class="intro">Prix unitaires, marquage de votre logo inclus. Plus la quantité est grande, plus le prix baisse.</p>
+	<div class="tableau"><table>
+		<thead><tr><th>Objet</th><th>Marquage</th><th>Minimum</th><th>À partir de</th></tr></thead>
+		<tbody><?php foreach ($objets as $o) echo '<tr><td><strong>' . esc_html($o[0]) . '</strong></td><td>' . esc_html($o[1]) . '</td><td>' . esc_html($o[2]) . '</td><td class="montant">' . esc_html($o[3]) . '</td></tr>'; ?></tbody>
+	</table></div>
+	<p class="petit note">Préparation du fichier et bon à tirer : 45 € par visuel · livraison en 10 à 15 jours ouvrés après validation du bon à tirer.</p>
+	<div class="boutons"><a class="btn" href="<?php echo $devis('Objets publicitaires'); ?>">Demander un devis objets</a></div>
+</div></section>
+
+<section id="conditions"><div class="wrap deux">
+	<div><p class="sur">Conditions</p><h2>Simple et transparent</h2></div>
+	<ul class="liste">
+		<li>Devis gratuit et personnalisé</li>
+		<li>Acompte de 30 % à la commande, solde à la livraison</li>
+		<li>Tarifs valables jusqu'au 31 décembre 2026</li>
+		<li>TVA non applicable, article 293 B du CGI</li>
+	</ul>
 </div></section>
 
 <?php get_footer();
