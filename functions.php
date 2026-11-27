@@ -8,7 +8,7 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AW_V', '2.0.0');
+define('AW_V', '3.0.0');
 define('AW_EMAIL', 'ardeweb@leafourelsandco.fr');
 define('AW_TEL', '06 85 19 07 62');
 define('AW_RDV', 'https://calendly.com/contact-leafourelsandco/prise-de-rendez-vous');
@@ -118,31 +118,7 @@ function aw_realisations($n = -1) {
 	wp_reset_postdata();
 }
 
-/* Formulaire de devis */
-add_action('admin_post_nopriv_aw_devis', 'aw_devis');
-add_action('admin_post_aw_devis', 'aw_devis');
-function aw_devis() {
-	$retour = remove_query_arg('envoi', wp_get_referer() ?: home_url('/'));
-	if (!isset($_POST['_aw']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_aw'])), 'aw_devis') || !empty($_POST['site_web_hp'])) {
-		wp_safe_redirect(add_query_arg('envoi', 'erreur', $retour) . '#formulaire'); exit;
-	}
-	$nom = sanitize_text_field(wp_unslash($_POST['nom'] ?? ''));
-	$email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
-	$ok = false;
-	if ($nom && is_email($email)) {
-		$corps = "Demande de devis Ardéweb\n\nNom : $nom\nE-mail : $email\n";
-		foreach (['structure' => 'Structure', 'telephone' => 'Téléphone', 'budget' => 'Budget', 'delai' => 'Délai souhaité', 'existant' => 'Site actuel'] as $k => $l) {
-			$v = sanitize_text_field(wp_unslash($_POST[$k] ?? ''));
-			if ($v !== '') $corps .= "$l : $v\n";
-		}
-		$besoins = array_map('sanitize_text_field', (array) wp_unslash($_POST['besoins'] ?? []));
-		if ($besoins) $corps .= 'Besoins : ' . implode(', ', $besoins) . "\n";
-		$msg = sanitize_textarea_field(wp_unslash($_POST['message'] ?? ''));
-		if ($msg !== '') $corps .= "\nProjet :\n$msg\n";
-		$ok = wp_mail(AW_EMAIL, "[Ardéweb] Demande de devis — $nom", $corps, ['Reply-To: ' . $nom . ' <' . $email . '>']);
-	}
-	wp_safe_redirect(add_query_arg('envoi', $ok ? 'ok' : 'erreur', $retour) . '#formulaire'); exit;
-}
+require get_template_directory() . '/inc-clients.php';
 
 /* Mise en place automatique */
 function aw_page($slug, $titre, $contenu = '') {
@@ -157,6 +133,7 @@ add_action('init', function () {
 	aw_page('realisations', 'Réalisations');
 	aw_page('tarifs', 'Tarifs');
 	aw_page('devis', 'Demander un devis');
+	aw_page('espace-client', 'Espace client');
 	aw_page('a-propos', 'À propos');
 	aw_page('mentions-legales', 'Mentions légales', aw_texte('mentions'));
 	$priv = (int) get_option('wp_page_for_privacy_policy');

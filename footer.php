@@ -21,7 +21,7 @@
 		</div>
 		<div>
 			<h4>Ardéweb</h4>
-			<p><a href="<?php echo esc_url(aw_url('realisations')); ?>">Réalisations</a><br><a href="<?php echo esc_url(aw_url('tarifs')); ?>">Tarifs</a><br><a href="<?php echo esc_url(aw_url('a-propos')); ?>">À propos</a><br><a href="<?php echo esc_url(aw_url('devis')); ?>">Demander un devis</a></p>
+			<p><a href="<?php echo esc_url(aw_url('realisations')); ?>">Réalisations</a><br><a href="<?php echo esc_url(aw_url('tarifs')); ?>">Tarifs</a><br><a href="<?php echo esc_url(aw_url('a-propos')); ?>">À propos</a><br><a href="<?php echo esc_url(aw_url('devis')); ?>">Devis en ligne</a><br><a href="<?php echo esc_url(aw_url('espace-client')); ?>">Espace client</a></p>
 		</div>
 		<div>
 			<h4>Contact</h4>
