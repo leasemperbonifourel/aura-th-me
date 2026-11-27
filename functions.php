@@ -155,7 +155,7 @@ add_action('init', function () {
 	$accueil = aw_page('accueil', 'Accueil');
 	foreach (aw_poles() as $slug => $p) aw_page($slug, $p[0]);
 	aw_page('realisations', 'Réalisations');
-	aw_page('tarifs', 'Formules & tarifs');
+	aw_page('tarifs', 'Tarifs');
 	aw_page('devis', 'Demander un devis');
 	aw_page('a-propos', 'À propos');
 	aw_page('mentions-legales', 'Mentions légales', aw_texte('mentions'));

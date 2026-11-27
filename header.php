@@ -20,7 +20,7 @@
 				</ul>
 			</li>
 			<li><a href="<?php echo esc_url(aw_url('realisations')); ?>"<?php echo aw_courant('realisations'); ?>>Réalisations</a></li>
-			<li><a href="<?php echo esc_url(aw_url('tarifs')); ?>"<?php echo aw_courant('tarifs'); ?>>Formules</a></li>
+			<li><a href="<?php echo esc_url(aw_url('tarifs')); ?>"<?php echo aw_courant('tarifs'); ?>>Tarifs</a></li>
 			<li><a href="<?php echo esc_url(aw_url('a-propos')); ?>"<?php echo aw_courant('a-propos'); ?>>À propos</a></li>
 		</ul>
 	</nav>
