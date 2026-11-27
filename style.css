@@ -414,3 +414,7 @@ h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05}
 .region{display:flex;align-items:center;gap:10px;margin:var(--space-3) 0 0;padding:14px 18px;border:1px solid var(--filet);border-radius:var(--radius-doux);background:var(--creme);font:600 13px/1.4 var(--sans);color:var(--cafe);width:fit-content}
 .region svg{width:18px;height:18px;fill:var(--brun);flex:none}
 .contenu ul{padding-left:1.2em}.contenu li{margin-bottom:6px}
+.moyens{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:var(--space-3) 0 0}
+.moyens span{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brun);margin-right:6px}
+.moyens em{font-style:normal;font:600 13px/1 var(--sans);color:var(--cafe);padding:8px 13px;border:1px solid var(--filet);border-radius:999px;background:var(--creme)}
+.moyens + .region{margin-top:var(--space-2)}

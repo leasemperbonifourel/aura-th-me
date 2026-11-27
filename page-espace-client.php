@@ -78,6 +78,8 @@ $u = wp_get_current_user(); ?>
 		<div class="paiements">
 			<?php if ($stripe) : ?><div class="carte"><h3>Carte bancaire en ligne</h3><p>Réglez une facture en un clic avec le bouton « Payer par carte » : paiement sécurisé par Stripe, Ardéweb n'a jamais accès à vos coordonnées bancaires.</p></div><?php endif; ?>
 			<div class="carte"><h3>Lien de paiement</h3><p>Quand une facture comporte un lien de paiement, cliquez sur « Lien de paiement » pour régler par carte sur une page sécurisée.</p></div>
+			<div class="carte"><h3>Prélèvement SEPA</h3><p>Idéal pour les formules de suivi mensuelles : vous signez un mandat une fois, et les échéances sont prélevées automatiquement. Demandez-le nous par e-mail.</p></div>
+			<div class="carte"><h3>3× sans frais avec Alma</h3><p>Réglez votre projet en trois fois, sans frais, par carte bancaire. Sur demande, on vous envoie votre lien Alma (sous réserve d'acceptation par Alma).</p></div>
 			<div class="carte"><h3>Virement bancaire</h3>
 				<?php if (get_option('aw_rib_iban')) : ?>
 					<dl class="rib"><?php foreach (['aw_rib_titulaire' => 'Titulaire', 'aw_rib_iban' => 'IBAN', 'aw_rib_bic' => 'BIC', 'aw_rib_banque' => 'Banque'] as $k => $l) if (get_option($k)) echo '<dt>' . $l . '</dt><dd>' . esc_html(get_option($k)) . '</dd>'; ?></dl>

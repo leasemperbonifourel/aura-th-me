@@ -6,6 +6,7 @@
 defined('ABSPATH') || exit;
 
 define('AW_REGION', 'Avec le soutien de la Région Auvergne-Rhône-Alpes');
+define('AW_PAIEMENTS', ['Carte bancaire', 'Virement bancaire', 'Prélèvement SEPA', '3× sans frais avec Alma']);
 
 function aw_bloc($html) { return "<!-- wp:html -->\n" . $html . "\n<!-- /wp:html -->\n"; }
 function aw_h($t) { return '<!-- wp:heading --><h2>' . $t . '</h2><!-- /wp:heading -->' . "\n"; }
@@ -25,7 +26,7 @@ function aw_cgv() {
 	. aw_p('Les prix sont indiqués en euros, toutes taxes comprises (TVA non applicable, article 293 B du CGI). Les tarifs publiés sont valables jusqu\'au 31 décembre 2026. Le prix applicable est celui du devis accepté. Toute prestation non prévue au devis (page, aller-retour ou modification supplémentaire) fait l\'objet d\'un devis complémentaire ou est facturée au tarif horaire en vigueur (60 € TTC de l\'heure).')
 	. aw_h('4. Acompte et paiement')
 	. aw_p('<strong>Après validation du devis, un acompte de 30 % du montant est demandé.</strong> Les travaux commencent à réception de cet acompte. Le solde est réglé à la livraison, avant la mise en ligne définitive du site ou la remise des fichiers finaux.')
-	. aw_p('Moyens de paiement acceptés : virement bancaire, carte bancaire (paiement en ligne sécurisé ou lien de paiement). Les factures sont consultables dans l\'espace client.')
+	. aw_p('Moyens de paiement acceptés : carte bancaire (paiement en ligne sécurisé ou lien de paiement), virement bancaire, prélèvement SEPA et paiement en 3 fois sans frais avec Alma (sous réserve d\'acceptation par Alma). Les factures sont consultables dans l\'espace client.')
 	. aw_p('Pour les clients professionnels, tout retard de paiement entraîne de plein droit des pénalités égales à trois fois le taux d\'intérêt légal, ainsi qu\'une indemnité forfaitaire pour frais de recouvrement de 40 € (article L441-10 du Code de commerce). Aucun escompte n\'est accordé en cas de paiement anticipé.')
 	. aw_h('5. Déroulement et engagement du client')
 	. aw_p('Le client fournit les contenus nécessaires (textes, photos, logos, accès) dans les délais convenus et garantit en détenir les droits. Les délais de réalisation indiqués courent à compter de la réception de l\'acompte et de l\'ensemble des contenus ; un retard dans leur transmission décale d\'autant la livraison.')
@@ -95,3 +96,14 @@ add_action('init', function () {
 	flush_rewrite_rules();
 	update_option('aw_legal', '1');
 }, 35);
+
+/* Mise à jour 2 : moyens de paiement dans les CGV déjà créées */
+add_action('init', function () {
+	if (get_option('aw_legal') !== '1') return;
+	$p = get_page_by_path('conditions-generales-de-vente');
+	if ($p) {
+		$c = str_replace('Moyens de paiement acceptés : virement bancaire, carte bancaire (paiement en ligne sécurisé ou lien de paiement). Les factures sont consultables dans l\'espace client.', 'Moyens de paiement acceptés : carte bancaire (paiement en ligne sécurisé ou lien de paiement), virement bancaire, prélèvement SEPA et paiement en 3 fois sans frais avec Alma (sous réserve d\'acceptation par Alma). Les factures sont consultables dans l\'espace client.', $p->post_content);
+		if ($c !== $p->post_content) wp_update_post(['ID' => $p->ID, 'post_content' => $c]);
+	}
+	update_option('aw_legal', '2');
+}, 36);

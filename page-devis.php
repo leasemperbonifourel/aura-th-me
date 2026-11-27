@@ -115,6 +115,7 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 		<p class="recap-total"><span>Total estimé</span><strong data-total>0 €</strong></p>
 		<p class="recap-mensuel" hidden><span>Puis</span><strong data-mensuel>0 € / mois</strong></p>
 		<p class="petit">Prix TTC, TVA non applicable (art. 293 B du CGI). Estimation indicative : le devis définitif est établi après échange, gratuitement et sans engagement.</p>
+		<p class="petit">Paiement par carte bancaire, virement, prélèvement SEPA ou en 3× sans frais avec Alma.</p>
 		<p class="acompte">Après validation du devis, un acompte de 30 % du montant est demandé. Le solde est réglé à la livraison.</p>
 		<p class="petit">Vous préférez en parler ? <a href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prenez rendez-vous</a> ou appelez le <a href="tel:+33685190762"><?php echo AW_TEL; ?></a>.</p>
 	</aside>
