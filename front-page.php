@@ -14,6 +14,7 @@ $accueil = get_queried_object(); ?>
 </div></section>
 
 <section class="mot"><div class="wrap etroit">
+	<?php echo lf_illu('tasse', 'illu illu-centre'); ?>
 	<p class="sur">Un petit mot</p>
 	<div class="lettre">
 		<p>Je m'appelle Léa, j'ai grandi en Ardèche, entre la musique, le cinéma et les livres.</p>
@@ -28,15 +29,21 @@ $accueil = get_queried_object(); ?>
 	<div class="univers-grille">
 		<?php
 		$u = [
-			'Entrepreneuriat' => ['✦', 'Entreprendre', 'Mon aventure de cheffe d\'entreprise, mes marques et les coulisses.'],
-			'Musique & culture' => ['♪', 'Musique & culture', 'Les chansons, les films et les livres qui m\'accompagnent.'],
-			'Engagements' => ['♡', 'Engagements', 'Les associations et les causes qui me tiennent à cœur.'],
-			'Lifestyle & cocon' => ['☾', 'Douceur du quotidien', 'Les petits rituels et les moments qui font du bien.'],
+			'Entrepreneuriat' => ['entreprendre', 'Entreprendre', 'Mon aventure de cheffe d\'entreprise, mes marques et les coulisses.'],
+			'Musique & culture' => ['musique', 'Musique & culture', 'Les chansons, les films et les livres qui m\'accompagnent.'],
+			'Engagements' => ['engagements', 'Engagements', 'Les associations et les causes qui me tiennent à cœur.'],
+			'Lifestyle & cocon' => ['cocon', 'Douceur du quotidien', 'Les petits rituels et les moments qui font du bien.'],
 		];
 		foreach ($u as $cat => $d) { $c = get_term_by('name', $cat, 'category'); $lien = $c ? get_category_link($c) : lf_blog_url(); ?>
-			<a class="carte-univers" href="<?php echo esc_url($lien); ?>"><span class="ico" aria-hidden="true"><?php echo $d[0]; ?></span><h3><?php echo esc_html($d[1]); ?></h3><p><?php echo esc_html($d[2]); ?></p></a>
+			<a class="carte-univers" href="<?php echo esc_url($lien); ?>"><?php echo lf_illu($d[0], 'ico-illu'); ?><h3><?php echo esc_html($d[1]); ?></h3><p><?php echo esc_html($d[2]); ?></p></a>
 		<?php } ?>
 	</div>
+</div></section>
+
+<section class="parcours-accueil"><div class="wrap">
+	<h2>Mon parcours</h2>
+	<?php echo lf_parcours(4); ?>
+	<div class="boutons centre"><a class="btn lign" href="<?php echo esc_url(lf_url('a-propos')); ?>#parcours">Voir tout mon parcours</a></div>
 </div></section>
 
 <section class="citation-bande"><div class="wrap etroit">

@@ -4,4 +4,10 @@
 	<div class="hero-txt"><p class="signature">À propos</p><h1>Moi, c'est Léa</h1><p class="intro">Entrepreneuse ardéchoise, graphiste et webdesigner, amoureuse de musique, de cinéma et de jolies choses.</p><?php echo lf_reseaux(); ?></div>
 </div></section>
 <section class="page-corps"><div class="wrap etroit contenu"><?php the_content(); ?></div></section>
+<section class="parcours-page" id="parcours"><div class="wrap">
+	<?php echo lf_illu('livre', 'illu illu-centre petite'); ?>
+	<h2>Mon parcours</h2>
+	<p class="intro centre">Personnel, scolaire et professionnel : les étapes qui ont fait de moi celle que je suis.</p>
+	<?php echo lf_parcours(); ?>
+</div></section>
 <?php endwhile; get_footer();

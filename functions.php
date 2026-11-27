@@ -195,6 +195,8 @@ add_action('init', function () {
 }, 1);
 
 require get_template_directory() . '/inc-textes.php';
+require get_template_directory() . '/inc-illus.php';
+require get_template_directory() . '/inc-parcours.php';
 
 /* Branchement Hostinger Reach : on transmet l'inscription à l'API du plugin Hostinger Reach */
 add_filter('lf_newsletter_inscrire', function ($ok, $email, $prenom) {
