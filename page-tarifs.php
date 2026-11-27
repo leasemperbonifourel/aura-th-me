@@ -1,34 +1,34 @@
 <?php get_header();
 $devis = function ($besoin) { return esc_url(add_query_arg('besoin', rawurlencode($besoin), aw_url('devis'))) . '#formulaire'; };
 $sites = [
-	['Page unique', '690 €', 'Livrée en 1 à 2 semaines', ['Une page de présentation', 'Adaptée au mobile', 'Formulaire de contact', 'Mise en ligne incluse'], false, 'Site vitrine'],
-	['Site vitrine', '1 490 €', 'Jusqu\'à 5 pages', ['Design à vos couleurs', 'Référencement de base', 'Mentions légales et RGPD', 'Prise en main expliquée'], true, 'Site vitrine'],
-	['Site pro', '2 790 €', 'Jusqu\'à 10 pages', ['Tout le site vitrine', 'Blog ou actualités', 'Référencement approfondi', 'Statistiques de visites'], false, 'Site vitrine'],
+	['Page unique', '690 € TTC', 'Livrée en 1 à 2 semaines', ['Une page de présentation', 'Adaptée au mobile', 'Formulaire de contact', 'Mise en ligne incluse'], false, 'Site vitrine'],
+	['Site vitrine', '1 490 € TTC', 'Jusqu\'à 5 pages', ['Design à vos couleurs', 'Référencement de base', 'Mentions légales et RGPD', 'Prise en main expliquée'], true, 'Site vitrine'],
+	['Site pro', '2 790 € TTC', 'Jusqu\'à 10 pages', ['Tout le site vitrine', 'Blog ou actualités', 'Référencement approfondi', 'Statistiques de visites'], false, 'Site vitrine'],
 ];
 $sites_plus = [
-	['Boutique en ligne', 'Shopify ou WooCommerce, jusqu\'à 50 produits', 'à partir de 3 990 €'],
-	['Refonte d\'un site existant', 'Nouveau design, contenus repris', 'à partir de 990 €'],
-	['Page supplémentaire', '', '150 €'],
-	['Rédaction des textes', 'Par page', '90 €'],
+	['Boutique en ligne', 'Shopify ou WooCommerce, jusqu\'à 50 produits', 'à partir de 3 990 € TTC'],
+	['Refonte d\'un site existant', 'Nouveau design, contenus repris', 'à partir de 990 € TTC'],
+	['Page supplémentaire', '', '150 € TTC'],
+	['Rédaction des textes', 'Par page', '90 € TTC'],
 ];
 $identite = [
-	['Logo', '590 €', '3 pistes, 2 allers-retours, fichiers HD et vectoriels', false],
-	['Logo + charte', '1 490 €', 'Logo, couleurs, typographies, règles d\'usage', true],
-	['Kit réseaux', '290 €', 'Bannières, photo de profil, 6 modèles de publication', false],
+	['Logo', '590 € TTC', '3 pistes, 2 allers-retours, fichiers HD et vectoriels', false],
+	['Logo + charte', '1 490 € TTC', 'Logo, couleurs, typographies, règles d\'usage', true],
+	['Kit réseaux', '290 € TTC', 'Bannières, photo de profil, 6 modèles de publication', false],
 ];
 $suivi = [
-	['Essentiel', '49 €', '/ mois', ['Hébergement et nom de domaine', 'Mises à jour de sécurité', 'Sauvegardes chaque semaine'], false],
-	['Sérénité', '129 €', '/ mois', ['Tout l\'Essentiel, sauvegardes quotidiennes', '1 h de modifications par mois', 'Rapport de visites mensuel'], true],
+	['Essentiel', '49 € TTC', '/ mois', ['Hébergement et nom de domaine', 'Mises à jour de sécurité', 'Sauvegardes chaque semaine'], false],
+	['Sérénité', '129 € TTC', '/ mois', ['Tout l\'Essentiel, sauvegardes quotidiennes', '1 h de modifications par mois', 'Rapport de visites mensuel'], true],
 ];
 $objets = [
-	['Stylo plastique', 'Impression 1 couleur', '250 ex.', '0,60 €'],
-	['Stylo métal', 'Gravure laser', '100 ex.', '2,40 €'],
-	['Tote bag coton', 'Impression 1 couleur', '100 ex.', '3,50 €'],
-	['Mug céramique', 'Impression couleur', '50 ex.', '4,90 €'],
-	['Clé USB 8 Go', 'Gravure laser', '50 ex.', '5,90 €'],
-	['T-shirt coton', 'Impression cœur ou dos', '25 ex.', '8,90 €'],
-	['Gourde inox', 'Gravure laser', '50 ex.', '9,90 €'],
-	['Polo', 'Broderie cœur', '20 ex.', '17,90 €'],
+	['Stylo plastique', 'Impression 1 couleur', '250 ex.', '0,60 € TTC'],
+	['Stylo métal', 'Gravure laser', '100 ex.', '2,40 € TTC'],
+	['Tote bag coton', 'Impression 1 couleur', '100 ex.', '3,50 € TTC'],
+	['Mug céramique', 'Impression couleur', '50 ex.', '4,90 € TTC'],
+	['Clé USB 8 Go', 'Gravure laser', '50 ex.', '5,90 € TTC'],
+	['T-shirt coton', 'Impression cœur ou dos', '25 ex.', '8,90 € TTC'],
+	['Gourde inox', 'Gravure laser', '50 ex.', '9,90 € TTC'],
+	['Polo', 'Broderie cœur', '20 ex.', '17,90 € TTC'],
 ]; ?>
 
 <section class="page-tete"><div class="wrap">
@@ -85,17 +85,17 @@ $objets = [
 			</div>
 		<?php endforeach; ?>
 	</div>
-	<p class="petit note">Modifications hors forfait : 60 € de l'heure · engagement 12 mois, résiliable avec 1 mois de préavis.</p>
+	<p class="petit note">Modifications hors forfait : 60 € TTC de l'heure · engagement 12 mois, résiliable avec 1 mois de préavis.</p>
 </div></section>
 
 <section id="objets" class="fond"><div class="wrap">
 	<p class="sur">Objets publicitaires</p><h2>Votre marque, <em>en main</em></h2>
-	<p class="intro">Prix unitaires, marquage de votre logo inclus. Plus la quantité est grande, plus le prix baisse.</p>
+	<p class="intro">Prix unitaires TTC, marquage de votre logo inclus. Plus la quantité est grande, plus le prix baisse.</p>
 	<div class="tableau"><table>
 		<thead><tr><th>Objet</th><th>Marquage</th><th>Minimum</th><th>À partir de</th></tr></thead>
 		<tbody><?php foreach ($objets as $o) echo '<tr><td><strong>' . esc_html($o[0]) . '</strong></td><td>' . esc_html($o[1]) . '</td><td>' . esc_html($o[2]) . '</td><td class="montant">' . esc_html($o[3]) . '</td></tr>'; ?></tbody>
 	</table></div>
-	<p class="petit note">Préparation du fichier et bon à tirer : 45 € par visuel · livraison en 10 à 15 jours ouvrés après validation du bon à tirer.</p>
+	<p class="petit note">Préparation du fichier et bon à tirer : 45 € TTC par visuel · livraison en 10 à 15 jours ouvrés après validation du bon à tirer.</p>
 	<div class="boutons"><a class="btn" href="<?php echo $devis('Objets publicitaires'); ?>">Demander un devis objets</a></div>
 </div></section>
 
@@ -105,7 +105,7 @@ $objets = [
 		<li>Devis gratuit et personnalisé</li>
 		<li>Acompte de 30 % à la commande, solde à la livraison</li>
 		<li>Tarifs valables jusqu'au 31 décembre 2026</li>
-		<li>TVA non applicable, article 293 B du CGI</li>
+		<li>Tous les prix sont indiqués TTC (TVA non applicable, article 293 B du CGI)</li>
 	</ul>
 </div></section>
 

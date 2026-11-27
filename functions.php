@@ -64,10 +64,10 @@ function aw_diagonale($cls = 'diagonale') {
 /* Pôles d'activité (utilisés sur plusieurs pages) */
 function aw_poles() {
 	return [
-		'creation-de-sites' => ['Création de sites', 'Sites vitrines, boutiques en ligne et refontes, pensés pour vos clients et faciles à faire vivre.', '01', 'À partir de 690 €'],
-		'identite-visuelle' => ['Identité visuelle', 'Logo, charte graphique et supports imprimés : une image cohérente, de la carte de visite au site.', '02', 'À partir de 290 €'],
-		'objets-publicitaires' => ['Objets publicitaires', 'Textile, goodies et supports personnalisés à vos couleurs, pour marquer les esprits.', '03', 'À partir de 0,60 € l\'unité'],
-		'accompagnement' => ['Accompagnement', 'Hébergement, maintenance, référencement et réseaux sociaux : on reste à vos côtés après la mise en ligne.', '04', 'À partir de 49 € / mois'],
+		'creation-de-sites' => ['Création de sites', 'Sites vitrines, boutiques en ligne et refontes, pensés pour vos clients et faciles à faire vivre.', '01', 'À partir de 690 € TTC'],
+		'identite-visuelle' => ['Identité visuelle', 'Logo, charte graphique et supports imprimés : une image cohérente, de la carte de visite au site.', '02', 'À partir de 290 € TTC'],
+		'objets-publicitaires' => ['Objets publicitaires', 'Textile, goodies et supports personnalisés à vos couleurs, pour marquer les esprits.', '03', 'À partir de 0,60 € TTC l\'unité'],
+		'accompagnement' => ['Accompagnement', 'Hébergement, maintenance, référencement et réseaux sociaux : on reste à vos côtés après la mise en ligne.', '04', 'À partir de 49 € TTC / mois'],
 	];
 }
 
