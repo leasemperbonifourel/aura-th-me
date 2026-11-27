@@ -1,7 +1,7 @@
 /*
 Theme Name: Ardéweb
 Author: LFS & CO
-Description: Thème sur mesure du site Ardéweb, d'après la charte graphique Ardéweb (monogramme AW, café / brun / sable, DM Serif Display + Manrope).
+Description: Thème sur mesure du site Ardéweb, d'après la charte graphique Ardéweb (monogramme AW, café / brun / sable, Bodoni Moda + Manrope).
 Version: 2.0.0
 Requires at least: 6.4
 Requires PHP: 8.0
@@ -12,7 +12,7 @@ Text Domain: ardeweb
 	/* Charte Ardéweb */
 	--brun:#995510; --sable:#D4B190; --cafe:#2A1D14; --terre:#7A420C; --taupe:#6E5F52;
 	--sable-clair:#F3EBE1; --creme:#FBF8F3; --filet:#E2D3C1;
-	--display:'DM Serif Display',Georgia,serif; --sans:Manrope,'Segoe UI',Arial,sans-serif;
+	--display:'Bodoni Moda',Didot,'Bodoni MT',Georgia,serif; --sans:Manrope,'Segoe UI',Arial,sans-serif;
 	--space-1:8px; --space-2:16px; --space-3:32px; --space-4:64px;
 	--radius-doux:6px;
 }
@@ -22,7 +22,7 @@ body{margin:0;background:var(--sable-clair);color:var(--cafe);font:400 16px/1.65
 img{max-width:100%;height:auto;display:block}
 a{color:var(--terre);text-underline-offset:3px}
 a:hover{color:var(--brun)}
-h1,h2,h3,h4{font-family:var(--display);font-weight:400;color:var(--cafe);margin:0 0 .45em;letter-spacing:0}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--cafe);margin:0 0 .45em;letter-spacing:-.01em}
 h1{font-size:clamp(2.6rem,6.2vw,4.5rem);line-height:1.02}
 h2{font-size:clamp(2rem,3.8vw,2.75rem);line-height:1.1}
 h3{font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.2}
@@ -45,7 +45,7 @@ section{padding:var(--space-4) 0}
 /* Logo : monogramme officiel + nom en Bodoni Moda 500 café */
 .logo{display:inline-flex;align-items:center;gap:12px}
 .logo img{width:56px;height:auto}
-.logo .mot{font:400 1.6rem/1 var(--display);color:var(--cafe)}
+.logo .mot{font:500 1.6rem/1 var(--display);color:var(--cafe)}
 .logo.clair .mot{color:var(--creme)}
 
 /* Boutons */
@@ -77,7 +77,7 @@ section{padding:var(--space-4) 0}
 .deroulant:hover ul,.deroulant:focus-within ul{opacity:1;visibility:visible}
 .deroulant ul a{display:flex;gap:12px;align-items:baseline;border:0}
 .deroulant ul a:hover{background:var(--sable-clair)}
-.deroulant .n{font:400 13px/1 var(--display);color:var(--brun)}
+.deroulant .n{font:500 13px/1 var(--display);color:var(--brun)}
 .menu-btn{display:none;width:46px;height:46px;border:1px solid var(--filet);border-radius:var(--radius-doux);background:var(--creme);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px}
 .menu-btn span:not(.sr){display:block;width:20px;height:2px;background:var(--cafe);transition:transform .25s}
 .menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
@@ -95,7 +95,7 @@ section{padding:var(--space-4) 0}
 .pole{display:flex;flex-direction:column;padding:var(--space-3) var(--space-3) var(--space-3) 0;text-decoration:none;color:var(--cafe);border-bottom:1px solid var(--filet);transition:background .2s}
 .pole + .pole{padding-left:var(--space-3);border-left:1px solid var(--filet)}
 .pole:hover h3{color:var(--brun)}
-.pole .n{font:400 56px/1 var(--display);color:var(--brun);margin-bottom:var(--space-2)}
+.pole .n{font:500 56px/1 var(--display);color:var(--brun);margin-bottom:var(--space-2)}
 .pole p{color:var(--taupe)}
 .pole .fleche{margin-top:auto;padding-top:var(--space-1)}
 .fond{background:var(--creme);border-block:1px solid var(--filet)}
@@ -104,8 +104,8 @@ section{padding:var(--space-4) 0}
 .etapes{list-style:none;margin:0;padding:0;counter-reset:e}
 .etapes li{counter-increment:e;position:relative;padding:var(--space-3) 0 var(--space-3) 84px;border-bottom:1px solid var(--filet);color:var(--taupe)}
 .etapes li:first-child{border-top:1px solid var(--filet)}
-.etapes li::before{content:counter(e,decimal-leading-zero);position:absolute;left:0;top:26px;font:400 40px/1 var(--display);color:var(--brun)}
-.etapes strong{display:block;font:400 1.4rem/1.25 var(--display);color:var(--cafe);margin-bottom:4px}
+.etapes li::before{content:counter(e,decimal-leading-zero);position:absolute;left:0;top:26px;font:500 40px/1 var(--display);color:var(--brun)}
+.etapes strong{display:block;font:500 1.4rem/1.25 var(--display);color:var(--cafe);margin-bottom:4px}
 .titre-ligne{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:var(--space-3)}
 .titre-ligne h2{margin:0}
 .atout{border-top:2px solid var(--brun);padding-top:var(--space-2)}
@@ -140,7 +140,7 @@ section{padding:var(--space-4) 0}
 .formule{position:relative;display:flex;flex-direction:column;background:var(--creme);border:1px solid var(--filet);border-radius:var(--radius-doux);padding:var(--space-3)}
 .formule.phare{border:2px solid var(--brun)}
 .formule .sous{font:italic 400 1.1rem/1.4 var(--display);color:var(--taupe);margin:0}
-.formule .prix{font:400 2rem/1 var(--display);margin:var(--space-3) 0 var(--space-2);color:var(--brun)}
+.formule .prix{font:500 2rem/1 var(--display);margin:var(--space-3) 0 var(--space-2);color:var(--brun)}
 .formule .liste{margin-bottom:var(--space-3)}
 .formule .btn{margin-top:auto}
 .etiquette{position:absolute;top:-12px;left:var(--space-3);background:var(--brun);color:var(--creme);font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
@@ -222,9 +222,9 @@ section[id]{scroll-margin-top:90px}
 .formule .sous{margin-bottom:var(--space-2)}
 .grille-prix{margin-top:var(--space-3);border-top:1px solid var(--filet)}
 .ligne-prix{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2);padding:18px 0;border-bottom:1px solid var(--filet)}
-.ligne-prix strong{display:block;font:400 1.25rem/1.3 var(--display)}
+.ligne-prix strong{display:block;font:500 1.25rem/1.3 var(--display)}
 .ligne-prix span{color:var(--taupe);font-size:14px}
-.montant{font:400 1.35rem/1 var(--display)!important;color:var(--brun)!important;white-space:nowrap}
+.montant{font:500 1.35rem/1 var(--display)!important;color:var(--brun)!important;white-space:nowrap}
 .tableau{overflow-x:auto;margin-top:var(--space-3);border:1px solid var(--filet);border-radius:var(--radius-doux);background:var(--creme)}
 .tableau table{width:100%;border-collapse:collapse;min-width:560px}
 .tableau th{text-align:left;font:600 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brun);padding:16px 20px;border-bottom:1px solid var(--filet)}
