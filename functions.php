@@ -11,6 +11,20 @@ define('AURA_TEL', '06 85 19 07 62');
 define('AURA_POINTS_PALIER', 100);
 define('AURA_POINTS_REMISE', 5);
 
+/* ---------- Protection : ce thème sur mesure ne doit jamais être « mis à jour » par un thème public du même nom ---------- */
+add_filter('site_transient_update_themes', function ($t) {
+	if (is_object($t) && isset($t->response['aura'])) unset($t->response['aura']);
+	return $t;
+});
+add_filter('http_request_args', function ($args, $url) {
+	if (strpos($url, 'api.wordpress.org/themes/update-check') !== false && !empty($args['body']['themes'])) {
+		$th = json_decode($args['body']['themes'], true);
+		if (is_array($th)) { unset($th['themes']['aura']); $args['body']['themes'] = wp_json_encode($th); }
+	}
+	return $args;
+}, 10, 2);
+add_filter('auto_update_theme', function ($u, $item) { return (isset($item->theme) && $item->theme === 'aura') ? false : $u; }, 10, 2);
+
 /* ---------- Réglages du thème ---------- */
 add_action('after_setup_theme', function () {
 	load_theme_textdomain('aura');
