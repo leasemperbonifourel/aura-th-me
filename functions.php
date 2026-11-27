@@ -36,7 +36,7 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-	wp_enqueue_style('aw-fonts', 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&family=Manrope:wght@400;600&display=swap', [], null);
+	wp_enqueue_style('aw-fonts', 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600&display=swap', [], null);
 	wp_enqueue_style('ardeweb', get_stylesheet_uri(), ['aw-fonts'], AW_V . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
 	wp_enqueue_script('ardeweb', get_template_directory_uri() . '/assets/ardeweb.js', [], AW_V, true);
 });
