@@ -411,3 +411,6 @@ h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05}
 .acompte::before{content:"30 %";flex:none;font:400 1.15rem/1 var(--display);color:var(--brun);padding-top:2px}
 .recap .acompte{background:transparent;border-color:var(--sable);color:var(--sable-clair)}
 .recap .acompte::before{color:var(--sable)}
+.region{display:flex;align-items:center;gap:10px;margin:var(--space-3) 0 0;padding:14px 18px;border:1px solid var(--filet);border-radius:var(--radius-doux);background:var(--creme);font:600 13px/1.4 var(--sans);color:var(--cafe);width:fit-content}
+.region svg{width:18px;height:18px;fill:var(--brun);flex:none}
+.contenu ul{padding-left:1.2em}.contenu li{margin-bottom:6px}

@@ -28,9 +28,10 @@
 			<p><a href="tel:+33685190762"><?php echo AW_TEL; ?></a><br><a href="mailto:<?php echo AW_EMAIL; ?>"><?php echo AW_EMAIL; ?></a><br><a href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prendre rendez-vous</a><br>Saint-Jean-de-Muzols, Ardèche</p>
 		</div>
 	</div>
+	<p class="region"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6z"/></svg><?php echo esc_html(AW_REGION); ?></p>
 	<div class="bas">
 		<span>© <?php echo date('Y'); ?> Ardéweb — Une marque LFS &amp; CO</span>
-		<span><a href="<?php echo esc_url(aw_url('mentions-legales')); ?>">Mentions légales</a><?php if ($pp = get_privacy_policy_url()) : ?> · <a href="<?php echo esc_url($pp); ?>">Confidentialité</a><?php endif; ?></span>
+		<span><a href="<?php echo esc_url(aw_url('mentions-legales')); ?>">Mentions légales</a> · <a href="<?php echo esc_url(aw_url('conditions-generales-de-vente')); ?>">CGV</a> · <a href="<?php echo esc_url(get_privacy_policy_url() ?: aw_url('politique-de-confidentialite')); ?>">RGPD &amp; confidentialité</a></span>
 	</div>
 </div></footer>
 <?php wp_footer(); ?>

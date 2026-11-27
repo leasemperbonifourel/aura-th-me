@@ -104,7 +104,7 @@ $objets = [
 	<ul class="liste">
 		<li>Devis gratuit et personnalisé</li>
 		<li><strong>Après validation du devis, un acompte de 30 % du montant est demandé</strong> ; le solde est réglé à la livraison</li>
-		<li>Tarifs valables jusqu'au 31 décembre 2026</li>
+		<li>Tarifs valables jusqu'au 31 décembre 2026 · voir nos <a href="<?php echo esc_url(aw_url('conditions-generales-de-vente')); ?>">conditions générales de vente</a></li>
 		<li>Tous les prix sont indiqués TTC (TVA non applicable, article 293 B du CGI)</li>
 	</ul>
 </div></section>

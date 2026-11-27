@@ -137,6 +137,7 @@ function aw_realisations($n = -1) {
 }
 
 require get_template_directory() . '/inc-clients.php';
+require get_template_directory() . '/inc-legal.php';
 
 /* Mise en place automatique */
 function aw_page($slug, $titre, $contenu = '') {

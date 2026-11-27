@@ -99,7 +99,7 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 			<div class="ligne"><label>Nom et prénom<input name="nom" required autocomplete="name" value="<?php echo esc_attr($u->exists() ? $u->display_name : ''); ?>"></label><label>Entreprise ou structure<input name="structure" autocomplete="organization"></label></div>
 			<div class="ligne"><label>E-mail<input type="email" name="email" required autocomplete="email" value="<?php echo esc_attr($u->exists() ? $u->user_email : ''); ?>"<?php echo $u->exists() ? ' readonly' : ''; ?>></label><label>Téléphone<input type="tel" name="telephone" autocomplete="tel"></label></div>
 			<?php if (!$u->exists()) : ?><label class="case"><input type="checkbox" name="compte" value="1" checked> Créer mon espace client pour suivre ma demande, retrouver mes devis et mes factures</label><?php endif; ?>
-			<p class="petit">Vos informations servent uniquement à établir votre devis et à suivre votre projet. Voir notre <a href="<?php echo esc_url(get_privacy_policy_url() ?: aw_url('mentions-legales')); ?>">politique de confidentialité</a>.</p>
+			<p class="petit">Vos informations servent uniquement à établir votre devis et à suivre votre projet (voir notre <a href="<?php echo esc_url(get_privacy_policy_url() ?: aw_url('politique-de-confidentialite')); ?>" target="_blank">politique de confidentialité RGPD</a>). Le devis final sera soumis à nos <a href="<?php echo esc_url(aw_url('conditions-generales-de-vente')); ?>" target="_blank">conditions générales de vente</a>.</p>
 		</fieldset>
 
 		<div class="config-nav">
