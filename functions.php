@@ -8,7 +8,7 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AW_V', '1.0.0');
+define('AW_V', '2.0.0');
 define('AW_EMAIL', 'ardeweb@leafourelsandco.fr');
 define('AW_TEL', '06 85 19 07 62');
 define('AW_RDV', 'https://calendly.com/contact-leafourelsandco/prise-de-rendez-vous');
@@ -36,13 +36,13 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-	wp_enqueue_style('aw-fonts', 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap', [], null);
+	wp_enqueue_style('aw-fonts', 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&family=Manrope:wght@400;600&display=swap', [], null);
 	wp_enqueue_style('ardeweb', get_stylesheet_uri(), ['aw-fonts'], AW_V . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
 	wp_enqueue_script('ardeweb', get_template_directory_uri() . '/assets/ardeweb.js', [], AW_V, true);
 });
 add_action('wp_head', function () {
-	echo '<link rel="icon" href="' . esc_url(get_template_directory_uri() . '/assets/favicon.svg') . '" type="image/svg+xml">' . "\n";
-	echo '<meta name="theme-color" content="#14202B">' . "\n";
+	echo '<link rel="icon" href="' . esc_url(get_template_directory_uri() . '/assets/ardeweb-monogramme.svg') . '" type="image/svg+xml">' . "\n";
+	echo '<meta name="theme-color" content="#F3EBE1">' . "\n";
 }, 2);
 
 function aw_url($path) {
@@ -54,7 +54,11 @@ function aw_courant($path) {
 	return get_page_uri(get_queried_object()) === $path ? ' aria-current="page"' : '';
 }
 function aw_logo($cls = 'logo') {
-	return '<span class="' . esc_attr($cls) . '" aria-label="Ardéweb"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M11 29l9-18 9 18" fill="none" stroke="#F7F4EE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 23h10" stroke="#F7F4EE" stroke-width="3.2" stroke-linecap="round"/><circle cx="30.5" cy="10" r="3.2" fill="#E8693A"/></svg><span class="mot">Ardé<b>web</b></span></span>';
+	$f = strpos($cls, 'clair') !== false ? 'ardeweb-monogramme-clair.svg' : 'ardeweb-monogramme.svg';
+	return '<span class="' . esc_attr($cls) . '"><img src="' . esc_url(get_template_directory_uri() . '/assets/' . $f) . '" alt="" width="64" height="37"><span class="mot">Ardéweb</span></span>';
+}
+function aw_diagonale($cls = 'diagonale') {
+	return '<svg class="' . esc_attr($cls) . '" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-25 200 200)"><rect x="-200" y="40" width="800" height="34" fill="#D4B190"/><rect x="-200" y="112" width="800" height="34" fill="#995510"/><rect x="-200" y="184" width="800" height="34" fill="#995510"/><rect x="-200" y="256" width="800" height="34" fill="#D4B190"/><rect x="-200" y="328" width="800" height="34" fill="#995510"/></g></svg>';
 }
 
 /* Pôles d'activité (utilisés sur plusieurs pages) */

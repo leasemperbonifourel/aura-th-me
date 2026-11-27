@@ -2,25 +2,17 @@
 
 <section class="hero"><div class="wrap hero-grille">
 	<div>
-		<p class="sur">Agence web &amp; communication · Ardèche</p>
-		<h1>Votre image, <em>de l'écran à l'objet.</em></h1>
-		<p class="intro">Sites internet, identité visuelle, objets publicitaires et accompagnement : Ardéweb réunit tout ce qu'il faut pour que votre activité se voie, se comprenne et se retienne.</p>
+		<p class="sur">Web · Print · Objets</p>
+		<h1>Votre marque, <em>en ligne et en main.</em></h1>
+		<p class="intro">Ardéweb conçoit des sites, des identités visuelles et des objets publicitaires pour les marques qui veulent être vues, à l'écran comme dans la main.</p>
 		<div class="boutons">
 			<a class="btn" href="<?php echo esc_url(aw_url('devis')); ?>">Demander un devis</a>
 			<a class="btn lign" href="<?php echo esc_url(aw_url('realisations')); ?>">Voir nos réalisations</a>
 		</div>
 	</div>
-	<div class="hero-visuel" aria-hidden="true">
-		<div class="fenetre">
-			<div class="fenetre-barre"><i></i><i></i><i></i><span>votre-site.fr</span></div>
-			<div class="fenetre-corps">
-				<span class="l l1"></span><span class="l l2"></span><span class="l l3"></span>
-				<div class="blocs"><span></span><span></span><span></span></div>
-			</div>
-		</div>
-		<div class="pastille p1">Site vitrine</div>
-		<div class="pastille p2">Logo &amp; charte</div>
-		<div class="pastille p3">Goodies</div>
+	<div class="hero-visuel">
+		<?php echo aw_diagonale(); ?>
+		<img class="hero-mono" src="<?php echo esc_url(get_template_directory_uri() . '/assets/ardeweb-monogramme.svg'); ?>" alt="">
 	</div>
 </div></section>
 
@@ -54,7 +46,7 @@
 	<?php aw_realisations(4); ?>
 </div></section>
 
-<section class="fond"><div class="wrap trois">
+<section><div class="wrap trois">
 	<div class="atout"><h3>Local</h3><p>Basés en Ardèche, nous travaillons avec les entreprises, artisans, associations et collectivités du territoire, et bien au-delà.</p></div>
 	<div class="atout"><h3>Tout-en-un</h3><p>Le site, le logo, les cartes de visite et les goodies parlent enfin le même langage.</p></div>
 	<div class="atout"><h3>Engagé</h3><p>Ardéweb fait partie du groupe LFS &amp; CO, qui soutient des actions solidaires en Ardèche.</p></div>

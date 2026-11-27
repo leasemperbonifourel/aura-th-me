@@ -2,7 +2,7 @@
 <section class="appel"><div class="wrap">
 	<div>
 		<p class="sur">Un projet ?</p>
-		<h2>Parlons-en autour d'un café, <em>même virtuel.</em></h2>
+		<h2>Des sites et des objets <em>qui vous ressemblent.</em></h2>
 	</div>
 	<div class="boutons">
 		<a class="btn clair" href="<?php echo esc_url(aw_url('devis')); ?>">Demander un devis</a>
@@ -12,7 +12,7 @@
 <footer class="pied"><div class="wrap">
 	<div class="pied-haut">
 		<div>
-			<?php echo aw_logo('logo clair'); ?>
+			<?php echo aw_logo(); ?>
 			<p>Création web, identité visuelle, objets publicitaires et accompagnement, depuis l'Ardèche. Une marque LFS &amp; CO.</p>
 		</div>
 		<div>
