@@ -16,13 +16,13 @@ define('AW_DOMAINE', 'ardeweb.fr');
 
 /* Ce thème sur mesure ne doit jamais être remplacé par un thème public du même nom */
 add_filter('site_transient_update_themes', function ($t) {
-	if (is_object($t) && isset($t->response['ardeweb'])) unset($t->response['ardeweb']);
+	if (is_object($t) && isset($t->response[get_stylesheet()])) unset($t->response[get_stylesheet()]);
 	return $t;
 });
 add_filter('http_request_args', function ($args, $url) {
 	if (strpos($url, 'api.wordpress.org/themes/update-check') !== false && !empty($args['body']['themes'])) {
 		$th = json_decode($args['body']['themes'], true);
-		if (is_array($th)) { unset($th['themes']['ardeweb']); $args['body']['themes'] = wp_json_encode($th); }
+		if (is_array($th)) { unset($th['themes'][get_stylesheet()]); $args['body']['themes'] = wp_json_encode($th); }
 	}
 	return $args;
 }, 10, 2);
