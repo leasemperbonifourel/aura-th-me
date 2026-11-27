@@ -418,3 +418,9 @@ h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05}
 .moyens span{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brun);margin-right:6px}
 .moyens em{font-style:normal;font:600 13px/1 var(--sans);color:var(--cafe);padding:8px 13px;border:1px solid var(--filet);border-radius:999px;background:var(--creme)}
 .moyens + .region{margin-top:var(--space-2)}
+.moyens .alma{display:inline-flex;align-items:center;gap:6px}
+.moyens .alma img{height:12px;width:auto}
+.region{gap:14px;padding:12px 18px;background:#fff}
+.region span{font:600 12px/1.3 var(--sans);letter-spacing:.08em;color:var(--taupe)}
+.region img{height:40px;width:auto}
+.logo-alma{display:inline-block;height:16px;width:auto;vertical-align:-1px;margin-left:4px}
