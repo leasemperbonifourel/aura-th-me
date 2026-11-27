@@ -1,6 +1,6 @@
 <?php get_header(); while (have_posts()) : the_post(); ?>
 <section class="hero apropos"><div class="wrap hero-grille">
-	<figure class="arche"><?php echo has_post_thumbnail() ? get_the_post_thumbnail(null, 'lf-arche', ['alt' => 'Léa Fourels']) : lf_photo('lea-portrait-2.jpg', 'Léa Fourels'); ?></figure>
+	<figure class="arche" aria-hidden="true"><span class="arche-illu"><?php echo lf_illu('livre', 'illu illu-livre-grand'); ?><?php echo lf_illu('brin', 'illu arche-brin'); ?></span></figure>
 	<div class="hero-txt">
 		<p class="signature">À propos</p>
 		<h1>Moi, c'est Léa</h1>

@@ -302,3 +302,4 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 	.frise-complete li:not(.pair) .frise-carte{grid-column:1;text-align:right}
 	.frise-complete li:not(.pair) .frise-carte .meta{justify-content:flex-end}
 }
+.arche-illu .illu-livre-grand{width:58%}
