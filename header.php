@@ -21,13 +21,12 @@
 			</li>
 			<li><a href="<?php echo esc_url(aw_url('realisations')); ?>"<?php echo aw_courant('realisations'); ?>>Réalisations</a></li>
 			<li><a href="<?php echo esc_url(aw_url('tarifs')); ?>"<?php echo aw_courant('tarifs'); ?>>Tarifs</a></li>
-			<li><a href="<?php echo esc_url(aw_url('a-propos')); ?>"<?php echo aw_courant('a-propos'); ?>>À propos</a></li>
 			<li class="mobile-seul"><a href="<?php echo esc_url(aw_url('espace-client')); ?>">Espace client</a></li>
-			<li class="mobile-seul"><a href="<?php echo esc_url(aw_url('devis')); ?>">Devis en ligne</a></li>
+			<li class="mobile-seul"><a href="<?php echo esc_url(aw_url('devis')); ?>">Estimer mon projet</a></li>
 		</ul>
 	</nav>
 	<a class="lien-client" href="<?php echo esc_url(aw_url('espace-client')); ?>"<?php echo aw_courant('espace-client'); ?>><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Espace client</span></a>
-	<a class="btn petit-btn cta-nav" href="<?php echo esc_url(aw_url('devis')); ?>">Devis en ligne</a>
+	<a class="btn petit-btn cta-nav" href="<?php echo esc_url(aw_url('devis')); ?>">Estimer mon projet</a>
 	<button class="menu-btn" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
 </div></header>
 <main id="contenu">

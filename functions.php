@@ -64,10 +64,10 @@ function aw_diagonale($cls = 'diagonale') {
 /* Pôles d'activité (utilisés sur plusieurs pages) */
 function aw_poles() {
 	return [
-		'creation-de-sites' => ['Votre site internet', 'Webdesign sur mesure, maquettes, intégration et mise en ligne : un site clair, rapide et lisible sur téléphone.', '01', 'dès 690 € TTC'],
-		'identite-visuelle' => ['Votre identité visuelle', 'Logo, palette de couleurs, typographies et charte graphique : une image cohérente sur tous vos supports.', '02', 'dès 290 € TTC'],
-		'objets-publicitaires' => ['Vos objets publicitaires', 'Préparation des fichiers, choix des marquages, bon à tirer : votre logo bien imprimé, sur le bon support.', '03', 'dès 0,60 € TTC l\'unité'],
-		'accompagnement' => ['L\'accompagnement', 'Hébergement, maintenance, mises à jour et retouches graphiques, après la mise en ligne.', '04', 'dès 49 € TTC / mois'],
+		'creation-de-sites' => ['Votre site internet', 'Sur mesure, clair et lisible sur téléphone.', '01', 'dès 690 € TTC'],
+		'identite-visuelle' => ['Votre identité visuelle', 'Logo, couleurs, typographies et charte.', '02', 'dès 290 € TTC'],
+		'objets-publicitaires' => ['Vos objets publicitaires', 'Textile, goodies, votre logo bien imprimé.', '03', 'dès 0,60 € TTC l\'unité'],
+		'accompagnement' => ['L\'accompagnement', 'Hébergement, maintenance et mises à jour.', '04', 'dès 49 € TTC / mois'],
 	];
 }
 

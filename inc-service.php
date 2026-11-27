@@ -56,7 +56,7 @@ get_header(); ?>
 	<h1><?php echo $s['titre']; ?></h1>
 	<p class="intro"><?php echo esc_html($s['intro']); ?></p>
 	<p class="prix-tete"><?php echo esc_html($poles[$slug][3]); ?></p>
-	<div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('devis')); ?>">Raconter votre projet</a><a class="btn lign" href="<?php echo esc_url(aw_url('tarifs')); ?>">Voir tous les tarifs</a></div>
+	<div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('devis')); ?>">Estimer mon projet</a><a class="btn lign" href="<?php echo esc_url(aw_url('tarifs')); ?>">Voir tous les tarifs</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -69,15 +69,6 @@ get_header(); ?>
 <section class="fond"><div class="wrap deux">
 	<div><p class="sur">Toujours compris</p><h2>Ce qu'on fait <em>à chaque fois</em></h2><p>Et toujours un devis détaillé, gratuit et sans engagement, avant de commencer.</p><p class="acompte">Après validation du devis, un acompte de 30 % du montant est demandé.</p><div class="boutons"><a class="btn" href="<?php echo esc_url(aw_url('tarifs')); ?>">Voir les tarifs</a></div></div>
 	<ul class="liste"><?php foreach ($s['inclus'] as $i) echo '<li>' . esc_html($i) . '</li>'; ?></ul>
-</div></section>
-
-<section><div class="wrap">
-	<p class="sur">Et aussi</p><h2>Ce qu'on fait <em>d'autre</em></h2>
-	<div class="poles petits">
-		<?php foreach ($poles as $k => $p) : if ($k === $slug) continue; ?>
-			<a class="pole" href="<?php echo esc_url(aw_url($k)); ?>"><span class="n"><?php echo $p[2]; ?></span><h3><?php echo esc_html($p[0]); ?></h3><span class="fleche">Découvrir <span aria-hidden="true">→</span></span></a>
-		<?php endforeach; ?>
-	</div>
 </div></section>
 
 <?php get_footer();
