@@ -9,11 +9,13 @@ $accueil = get_queried_object(); ?>
 		<div class="boutons"><a class="btn bleu" href="<?php echo esc_url(lf_url('a-propos')); ?>">Me découvrir</a></div>
 	</div>
 	<figure class="arche">
-		<?php if ($accueil && has_post_thumbnail($accueil)) echo get_the_post_thumbnail($accueil, 'lf-arche', ['alt' => 'Léa Fourels']); else echo '<span class="arche-vide">' . lf_logo() . '</span>'; ?>
+		<?php echo ($accueil && has_post_thumbnail($accueil)) ? get_the_post_thumbnail($accueil, 'lf-arche', ['alt' => 'Léa Fourels']) : lf_photo('lea-accueil.jpg', 'Léa Fourels'); ?>
 	</figure>
 </div></section>
 
-<section class="mot"><div class="wrap etroit">
+<section class="mot"><div class="wrap mot-grille">
+	<figure class="polaroid"><?php echo lf_photo('polaroid.jpg', 'Léa, un moment de tendresse'); ?></figure>
+	<div>
 	<?php echo lf_illu('tasse', 'illu illu-centre'); ?>
 	<p class="sur">Un petit mot</p>
 	<div class="lettre">
@@ -22,6 +24,7 @@ $accueil = get_queried_object(); ?>
 		<p>Prends ton temps, fais comme chez toi.</p>
 	</div>
 	<p class="signe"><?php echo lf_logo(); ?></p>
+	</div>
 </div></section>
 
 <section class="univers"><div class="wrap">

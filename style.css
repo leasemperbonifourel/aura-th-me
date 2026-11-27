@@ -261,3 +261,16 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .filtres button{padding:9px 18px;border-radius:999px;border:1px solid var(--filet);background:#fff;font:600 14px/1 var(--texte);color:var(--anthracite);cursor:pointer}
 .filtres button[aria-pressed=true]{background:var(--anthracite);border-color:var(--anthracite);color:#fff}
 @media (max-width:760px){.frise li{grid-template-columns:48px 1fr;gap:14px}.frise-illu{width:48px;height:48px}.frise::before{left:23px}.frise-carte{padding:18px}}
+
+/* Photos */
+.arche img{object-position:50% 30%}
+.mot-grille{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:center;max-width:1000px}
+.mot-grille .sur,.mot-grille .lettre{text-align:left}
+.mot-grille .illu-centre{margin:0 0 14px;width:110px}
+.mot-grille .signe{justify-content:flex-start}
+.mot{text-align:left}
+.polaroid{margin:0;padding:0;transform:rotate(-3deg);box-shadow:0 30px 60px -30px rgba(64,63,63,.45);border-radius:6px;overflow:hidden;transition:transform .4s}
+.polaroid:hover{transform:rotate(0)}
+.polaroid img{width:100%}
+.frise-photo{max-height:240px;object-position:50% 50%}
+@media (max-width:760px){.mot-grille{grid-template-columns:1fr}.polaroid{max-width:320px;margin:0 auto}}

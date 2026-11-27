@@ -37,6 +37,7 @@ add_action('wp_head', function () {
 function lf_url($path) { $p = get_page_by_path($path); return $p ? get_permalink($p) : home_url('/' . trim($path, '/') . '/'); }
 function lf_blog_url() { $id = (int) get_option('page_for_posts'); return $id ? get_permalink($id) : home_url('/blog/'); }
 function lf_courant($path) { return (is_page() && get_page_uri(get_queried_object()) === $path) ? ' aria-current="page"' : ''; }
+function lf_photo($f, $alt = '', $cls = '') { return '<img class="' . esc_attr($cls) . '" src="' . esc_url(get_template_directory_uri() . '/assets/photos/' . $f) . '" alt="' . esc_attr($alt) . '" loading="lazy">'; }
 function lf_logo() { return '<img src="' . esc_url(get_template_directory_uri() . '/assets/logo-leafourels.png') . '" alt="Léa Fourels" width="179" height="46">'; }
 function lf_lecture($post = null) { $m = max(1, (int) round(str_word_count(wp_strip_all_tags(get_post_field('post_content', $post))) / 220)); return $m . ' min de lecture'; }
 function lf_rubrique($post = null) { $c = get_the_category($post); return $c ? $c[0] : null; }
