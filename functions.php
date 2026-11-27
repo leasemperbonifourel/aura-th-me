@@ -288,6 +288,34 @@ function aura_mise_en_place() {
 	}
 }
 
+/* Correctifs 1.0.1 : pages WooCommerce en français, article d'exemple, traductions */
+add_action('init', function () {
+	if (!class_exists('WooCommerce') || get_option('aura_setup_fr') === '1.0.1') return;
+	$pages = ['shop' => ['Boutique', 'boutique'], 'cart' => ['Panier', 'panier'], 'checkout' => ['Commande', 'commande'], 'myaccount' => ['Mon espace', 'mon-compte']];
+	foreach ($pages as $k => $v) {
+		$id = (int) wc_get_page_id($k);
+		if ($id > 0) wp_update_post(['ID' => $id, 'post_title' => $v[0], 'post_name' => $v[1]]);
+	}
+	$p = get_post(1);
+	if ($p && $p->post_type === 'post' && in_array($p->post_name, ['hello-world', 'bonjour-tout-le-monde'], true)) wp_delete_post(1, true);
+	$priv = (int) get_option('wp_page_for_privacy_policy');
+	if ($priv && ($pp = get_post($priv)) && $pp->post_status !== 'publish') wp_update_post(['ID' => $priv, 'post_status' => 'publish', 'post_title' => 'Politique de confidentialité']);
+	// Traductions françaises de WordPress, WooCommerce et des extensions
+	if (!defined('WP_INSTALLING')) {
+		require_once ABSPATH . 'wp-admin/includes/admin.php';
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		wp_clean_update_cache();
+		wp_update_plugins();
+		$maj = wp_get_translation_updates();
+		if ($maj) {
+			$up = new Language_Pack_Upgrader(new Automatic_Upgrader_Skin());
+			$up->bulk_upgrade($maj);
+		}
+	}
+	flush_rewrite_rules();
+	update_option('aura_setup_fr', '1.0.1');
+}, 40);
+
 /* Textes juridiques (modifiables ensuite dans l'éditeur de pages) */
 function aura_texte($quoi) {
 	$med = 'ANM Consommation, 25 allée Rose Dieng Kuntz, 75019 Paris — contact@anmconso.com — 01 58 64 00 05';
