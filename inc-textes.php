@@ -35,3 +35,30 @@ function lf_texte($q) {
 		. lf_txt_h('Tes droits')
 		. lf_txt_p('Tu peux demander l\'accès, la rectification ou la suppression de tes données en écrivant à ' . LF_EMAIL . ', et saisir la CNIL (www.cnil.fr).');
 }
+
+function lf_rgpd() {
+	$e = LF_EMAIL;
+	return lf_txt_p('<em>Mise à jour : 28 novembre 2026.</em> Ce site respecte ta vie privée et le Règlement général sur la protection des données (RGPD). Voici, simplement, ce que deviennent tes données.')
+	. lf_txt_h('Qui est responsable de tes données ?')
+	. lf_txt_p('Léa SEMPERBONI FOUREL, éditrice du site leasfourel.fr — ' . $e . '.')
+	. lf_txt_h('Quelles données, et pourquoi ?')
+	. '<!-- wp:list --><ul><!-- wp:list-item --><li><strong>Newsletter</strong> : ton e-mail et ton prénom, pour t\'envoyer la newsletter. Base légale : ton consentement, que tu donnes en cochant la case d\'inscription.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Formulaire de contact</strong> : ton prénom, ton e-mail et ton message, uniquement pour te répondre. Base légale : ta demande.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Mesures techniques</strong> : les journaux de l\'hébergeur, nécessaires à la sécurité du site.</li><!-- /wp:list-item --></ul><!-- /wp:list -->' . "\n"
+	. lf_txt_h('Combien de temps ?')
+	. '<!-- wp:list --><ul><!-- wp:list-item --><li>Newsletter : jusqu\'à ta désinscription, puis 3 ans sans ouverture au maximum.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Messages de contact : 3 ans au plus après notre dernier échange.</li><!-- /wp:list-item --></ul><!-- /wp:list -->' . "\n"
+	. lf_txt_h('Qui y a accès ?')
+	. lf_txt_p('Uniquement moi, et les prestataires techniques nécessaires : Hostinger (hébergement du site et envoi de la newsletter avec Hostinger Reach) et Google Fonts (affichage des polices). Tes données ne sont jamais vendues ni cédées. Si un prestataire traite des données hors de l\'Union européenne, c\'est avec les garanties prévues par le RGPD.')
+	. lf_txt_h('Tes droits')
+	. lf_txt_p('Tu peux à tout moment accéder à tes données, les corriger, les supprimer, en demander la portabilité, t\'opposer à leur traitement ou retirer ton consentement. Pour la newsletter, un lien de désinscription figure dans chaque e-mail. Pour tout le reste, écris-moi à ' . $e . ' : je réponds sous un mois. Tu peux aussi saisir la CNIL (www.cnil.fr).')
+	. lf_txt_h('Cookies')
+	. lf_txt_p('Ce site n\'utilise aucun cookie publicitaire ni de mesure d\'audience, donc aucun bandeau à accepter. Seuls des cookies techniques peuvent être déposés si tu te connectes à l\'administration.');
+}
+add_action('init', function () {
+	if (get_option('lf_rgpd') === '1') return;
+	$priv = (int) get_option('wp_page_for_privacy_policy');
+	if (!$priv || !get_post($priv)) { $priv = lf_page('politique-de-confidentialite', 'Politique de confidentialité (RGPD)'); update_option('wp_page_for_privacy_policy', $priv); }
+	wp_update_post(['ID' => $priv, 'post_title' => 'Politique de confidentialité (RGPD)', 'post_name' => 'politique-de-confidentialite', 'post_status' => 'publish', 'post_content' => lf_rgpd()]);
+	$m = get_page_by_path('mentions-legales');
+	if ($m && strpos($m->post_content, 'RGPD') === false) wp_update_post(['ID' => $m->ID, 'post_content' => $m->post_content . lf_txt_h('Données personnelles') . lf_txt_p('Voir la <a href="' . esc_url(get_permalink($priv)) . '">politique de confidentialité (RGPD)</a>.')]);
+	flush_rewrite_rules();
+	update_option('lf_rgpd', '1');
+}, 40);

@@ -98,7 +98,7 @@ function lf_newsletter($titre = 'Garde un œil sur mon actualité', $cls = '') {
 				<label><span class="sr">E-mail</span><input type="email" name="email" required placeholder="Ton e-mail" autocomplete="email"></label>
 				<button class="btn">Je m'inscris</button>
 			</div>
-			<p class="petit">En t'inscrivant, tu acceptes de recevoir la newsletter. Désinscription en un clic, à tout moment. <a href="<?php echo esc_url(get_privacy_policy_url() ?: lf_url('mentions-legales')); ?>">Confidentialité</a></p>
+			<label class="case"><input type="checkbox" name="consent" value="1" required> <span>J'accepte de recevoir la newsletter et que mon e-mail et mon prénom soient utilisés à cette fin. Désinscription en un clic, à tout moment. <a href="<?php echo esc_url(get_privacy_policy_url() ?: lf_url('politique-de-confidentialite')); ?>">Politique de confidentialité (RGPD)</a></span></label>
 		</form>
 	</div>
 	<?php return ob_get_clean();
@@ -109,13 +109,13 @@ function lf_inscription() {
 	$retour = remove_query_arg('nl', wp_get_referer() ?: home_url('/'));
 	$email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
 	$prenom = sanitize_text_field(wp_unslash($_POST['prenom'] ?? ''));
-	if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_lf'] ?? '')), 'lf_nl') || !empty($_POST['site_hp']) || !is_email($email)) {
+	if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_lf'] ?? '')), 'lf_nl') || !empty($_POST['site_hp']) || !is_email($email) || empty($_POST['consent'])) {
 		wp_safe_redirect(add_query_arg('nl', 'erreur', $retour) . '#newsletter'); exit;
 	}
 	$ok = apply_filters('lf_newsletter_inscrire', null, $email, $prenom); // branchement Hostinger Reach
 	// Copie de sécurité dans WordPress (Outils → Abonnés newsletter)
 	$liste = get_option('lf_abonnes', []);
-	$liste[strtolower($email)] = ['prenom' => $prenom, 'date' => current_time('mysql'), 'reach' => $ok ? 1 : 0];
+	$liste[strtolower($email)] = ['prenom' => $prenom, 'date' => current_time('mysql'), 'reach' => $ok ? 1 : 0, 'consentement' => 'case cochée le ' . current_time('mysql')];
 	update_option('lf_abonnes', $liste, false);
 	wp_safe_redirect(add_query_arg('nl', 'ok', $retour) . '#newsletter'); exit;
 }

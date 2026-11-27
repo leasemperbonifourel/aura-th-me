@@ -16,7 +16,7 @@
 		<?php if (($_GET['envoi'] ?? '') === 'ok') echo '<p class="alerte" role="status">Merci, ton message est bien parti ! Je te réponds vite.</p>'; elseif (($_GET['envoi'] ?? '') === 'erreur') echo '<p class="alerte ko" role="alert">Le message n\'a pas pu partir : vérifie ton e-mail et ton message.</p>'; ?>
 		<div class="ligne"><label>Prénom<input name="prenom" autocomplete="given-name"></label><label>E-mail<input type="email" name="email" required autocomplete="email"></label></div>
 		<label>Message<textarea name="message" required></textarea></label>
-		<p class="petit">Tes informations servent uniquement à te répondre. <a href="<?php echo esc_url(get_privacy_policy_url() ?: lf_url('confidentialite')); ?>">Confidentialité</a></p>
+		<p class="petit">Tes informations servent uniquement à te répondre et sont conservées 3 ans au plus. <a href="<?php echo esc_url(get_privacy_policy_url() ?: lf_url('politique-de-confidentialite')); ?>">Politique de confidentialité (RGPD)</a></p>
 		<button class="btn">Envoyer</button>
 	</form>
 </div></section>

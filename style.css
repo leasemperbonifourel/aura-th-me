@@ -277,3 +277,6 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .arche-illu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .arche-illu .illu-tasse{width:62%}
 .arche-illu .arche-brin{width:44%;opacity:.9}
+.case{display:flex!important;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;line-height:1.45}
+.case input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--anthracite)}
+.newsletter .case a{color:var(--anthracite)}

@@ -9,7 +9,7 @@
 	</div>
 	<div class="bas">
 		<span>© <?php echo date('Y'); ?> Léa Fourels</span>
-		<span><a href="<?php echo esc_url(lf_url('mentions-legales')); ?>">Mentions légales</a> · <a href="<?php echo esc_url(get_privacy_policy_url() ?: lf_url('confidentialite')); ?>">Confidentialité</a></span>
+		<span><a href="<?php echo esc_url(lf_url('mentions-legales')); ?>">Mentions légales</a> · <a href="<?php echo esc_url(get_privacy_policy_url() ?: lf_url('politique-de-confidentialite')); ?>">RGPD &amp; confidentialité</a></span>
 	</div>
 </div></footer>
 <?php wp_footer(); ?>
