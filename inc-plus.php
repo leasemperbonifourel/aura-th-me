@@ -382,7 +382,6 @@ function aura_icones_paiement($cls = '') {
 	$moyens = [
 		'Carte bancaire' => '<svg viewBox="0 0 32 24" ' . $s . '><rect x="2" y="3" width="28" height="18" rx="3"/><path d="M2 9h28"/><path d="M6 16h6"/><rect x="22" y="13.5" width="4.5" height="4" rx="1"/></svg>',
 		'Wero' => '<span class="txt">Wero</span>',
-		'Lien de paiement sécurisé' => '<svg viewBox="0 0 32 24" ' . $s . '><path d="M13.5 14.5a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M18.5 9.5a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg>',
 		'Virement bancaire' => '<svg viewBox="0 0 32 24" ' . $s . '><path d="M4 9 16 3l12 6"/><path d="M5 9h22"/><path d="M8 11v7M13 11v7M19 11v7M24 11v7"/><path d="M4 21h24"/></svg>',
 		'Espèces' => '<svg viewBox="0 0 32 24" ' . $s . '><rect x="2" y="5" width="28" height="14" rx="2"/><circle cx="16" cy="12" r="3.2"/><path d="M6.5 9v6M25.5 9v6"/></svg>',
 	];

@@ -53,7 +53,7 @@
 			<li>Sur les marchés où Aura est présente</li>
 			<li>Bientôt dans notre boutique de Tain-l'Hermitage</li>
 		</ul>
-		<p class="petit">Le paiement se fait à la commande : carte bancaire, Wero, lien de paiement sécurisé, virement, espèces ou 3× sans frais avec Alma. Livraison offerte, en Ardèche comme partout ailleurs.</p>
+		<p class="petit">Le paiement se fait à la commande : carte bancaire, Wero, virement, espèces ou 3× sans frais avec Alma. Livraison offerte, en Ardèche comme partout ailleurs.</p>
 	</div>
 </div></section>
 
