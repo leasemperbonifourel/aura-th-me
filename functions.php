@@ -6,7 +6,7 @@ defined('ABSPATH') || exit;
 
 if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') && empty($_SERVER['HTTPS'])) $_SERVER['HTTPS'] = 'on';
 
-define('LF_V', '1.0.0');
+define('LF_V', '1.0.1');
 define('LF_EMAIL', 'contact-professionnel@leasfourel.fr');
 define('LF_SOCIAL', ['Instagram' => 'https://www.instagram.com/leafourels/', 'TikTok' => 'https://www.tiktok.com/@leafourels', 'Facebook' => 'https://www.facebook.com/leafourels']);
 
