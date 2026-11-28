@@ -10,18 +10,19 @@
 <section><div class="wrap">
 	<div class="chiffres">
 		<div><strong>249</strong><span>parfums d'inspiration</span></div>
-		<div><strong>2</strong><span>parfumeurs partenaires</span></div>
+		<div><strong>FR · EU</strong><span>fabriqués en France et en Europe</span></div>
 		<div><strong>0 €</strong><span>de livraison, partout</span></div>
 	</div>
 </div></section>
 
 <section class="fond"><div class="wrap">
-	<p class="sur">Nos parfumeurs partenaires</p>
+	<p class="sur">Notre exigence</p>
 	<h2>Une origine claire, en France et en Europe</h2>
 	<div class="deux-cartes">
-		<div class="carte"><h3>Exhalessence</h3><p>Des parfums 100 % français, en collections Classique et Prestige, dans un flacon rechargeable de 75 ml.</p></div>
-		<div class="carte"><h3>Chogan</h3><p>Une fabrication européenne, avec des recettes importées par Sozio, maison française. Plusieurs contenances, et les créations LOVE.</p></div>
+		<div class="carte"><h3>Fabriqués en France</h3><p>Une partie de nos parfums est 100 % française, en collections Classique et Prestige, dans un flacon rechargeable de 75 ml.</p></div>
+		<div class="carte"><h3>Fabriqués en Europe</h3><p>Les autres sont fabriqués en Europe, selon des recettes françaises, en plusieurs contenances, avec les créations LOVE.</p></div>
 	</div>
+</div>
 </div></section>
 
 <section><div class="wrap">
