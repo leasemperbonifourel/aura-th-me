@@ -33,11 +33,13 @@
 			<?php if (taxonomy_exists('product_cat')) foreach (get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'exclude' => (int) get_option('default_product_cat'), 'number' => 5]) as $t) : if (is_wp_error($t)) continue; ?>
 				<li><a href="<?php echo esc_url(get_term_link($t)); ?>"<?php echo is_tax('product_cat', $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html($t->name); ?></a></li>
 			<?php endforeach; ?>
+			<?php if ($cid = (int) get_option('aura_carte_cadeau_id')) : ?><li><a href="<?php echo esc_url(get_permalink($cid)); ?>">Cartes cadeaux</a></li><?php endif; ?>
 			<li><a href="<?php echo esc_url(aura_wc_url('myaccount')); ?>">Mon espace</a></li>
 		</ul>
 	<?php else : ?>
 		<ul>
 			<li><a href="<?php echo esc_url(aura_url('parfums')); ?>"<?php echo aura_courant('parfums'); ?>>L'univers parfums</a></li>
+			<li><a href="<?php echo esc_url(aura_url('parfums/trouver-mon-parfum')); ?>"<?php echo aura_courant('parfums/trouver-mon-parfum'); ?>>Trouver mon parfum</a></li>
 			<li><a href="<?php echo esc_url(aura_url('parfums/parfums-d-inspiration')); ?>"<?php echo aura_courant('parfums/parfums-d-inspiration'); ?>>Les parfums d'inspiration</a></li>
 			<li><a href="<?php echo esc_url(aura_url('parfums/histoire-du-parfum')); ?>"<?php echo aura_courant('parfums/histoire-du-parfum'); ?>>L'histoire du parfum</a></li>
 			<li><a href="<?php echo esc_url(aura_url('parfums/mallette-voyageuse')); ?>"<?php echo aura_courant('parfums/mallette-voyageuse'); ?>>Les Mallettes Voyageuses</a></li>

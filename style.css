@@ -298,3 +298,52 @@ table.shop_table th{font:600 .76rem/1.2 var(--sans);letter-spacing:.1em;text-tra
 	.pied .bas{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Trouver mon parfum ===== */
+.quiz,.quiz-merci{background:#fff;border:1px solid var(--filet);border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:var(--ombre)}
+.quiz-merci{text-align:center}
+.quiz-barre{height:6px;border-radius:3px;background:var(--beige);overflow:hidden;margin-bottom:28px}
+.quiz-barre span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .4s}
+.quiz-q{border:0;margin:0;padding:0}
+.quiz-q legend{font:400 clamp(1.6rem,3.4vw,2.2rem)/1.2 var(--serif);margin-bottom:22px;padding:0}
+.quiz-q legend .sur{display:block;margin-bottom:10px}
+.quiz-choix{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-choix button{padding:20px 22px;border-radius:16px;border:1.5px solid var(--filet);background:var(--creme);font:500 1.05rem/1.3 var(--sans);color:var(--texte);text-align:left;cursor:pointer;transition:all .2s}
+.quiz-choix button:hover,.quiz-choix button:focus-visible{border-color:var(--accent);background:var(--doux);transform:translateY(-2px)}
+.quiz-retour,.fleche-btn{margin-top:18px;background:none;border:0;padding:6px 0;font:600 .9rem var(--sans);color:var(--accent2);cursor:pointer}
+.quiz-resultat{text-align:center}
+.quiz-resultat .res-nom{font-size:clamp(2.4rem,5vw,3.4rem);color:var(--accent);margin:6px 0 10px}
+.quiz-resultat .res-notes{font-size:1.15rem}
+.quiz-resultat .res-pour{color:var(--doux-texte)}
+.quiz-resultat .formulaire{text-align:left;margin-top:28px;box-shadow:none}
+.form-titre{font:400 1.5rem/1.2 var(--serif);margin:0}
+/* ===== Réservation des Mallettes ===== */
+.resa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:28px}
+.resa-cal,.resa-form{background:#fff;border:1px solid var(--filet);border-radius:20px;padding:24px}
+.resa-form{display:grid;gap:16px}
+.cal-tete{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-mois{font:400 1.4rem/1 var(--serif);text-transform:capitalize}
+.cal-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--filet);background:var(--creme);font-size:1.3rem;cursor:pointer}
+.cal-nav:disabled{opacity:.35;cursor:default}
+.cal-jours{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-js{text-align:center;font:600 .75rem var(--sans);color:var(--doux-texte);padding:4px 0}
+.cal-jours button{aspect-ratio:1;border-radius:12px;border:1px solid var(--filet);background:var(--creme);font:600 .95rem var(--sans);color:var(--texte);cursor:pointer;transition:all .15s}
+.cal-jours button:hover:not(:disabled){border-color:var(--accent)}
+.cal-jours button.pris{background:repeating-linear-gradient(45deg,#EFE9E3,#EFE9E3 4px,#F7F3EE 4px,#F7F3EE 8px);color:#B8ABA0;text-decoration:line-through;cursor:not-allowed}
+.cal-jours button.passe{opacity:.35;cursor:default}
+.cal-jours button.choisi{background:var(--accent);border-color:var(--accent);color:#fff}
+.cal-legende{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.82rem;color:var(--doux-texte);margin:14px 0 0}
+.cal-legende span{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--filet);margin-right:-8px;vertical-align:-2px}
+.l-libre{background:var(--creme)}.l-pris{background:#EFE9E3}.l-choix{background:var(--accent)}
+.resa-periode{margin:0;padding:12px 16px;border-radius:12px;background:var(--creme);font-weight:600}
+.resa-periode.ok{background:var(--doux);color:var(--accent)}
+.resa-periode.ko{background:#F6E6E3;color:#7A2A22}
+.resa-form .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* ===== Carte cadeau & parrainage ===== */
+.carte-cadeau-champs{display:grid;gap:10px;width:100%;padding:18px;border-radius:16px;background:var(--creme);border:1px solid var(--filet);margin-bottom:12px}
+.carte-cadeau-champs .sur{margin:0}
+.parrainage{margin-top:24px;padding:28px;border-radius:20px;background:#fff;border:1px solid var(--filet)}
+.parrainage h3{font-size:1.6rem}
+.lien-parrain{display:flex;gap:8px;margin:14px 0 8px}
+.lien-parrain input{flex:1;font-size:.9rem}
+@media (max-width:860px){.resa,.quiz-choix{grid-template-columns:1fr}}

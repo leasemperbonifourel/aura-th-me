@@ -4,7 +4,7 @@
 	<p class="sur">L'univers Parfums</p>
 	<h1>Le parfum qui vous ressemble, <em>sans compromis.</em></h1>
 	<p class="intro">249 parfums d'inspiration des plus grandes maisons, de belle qualité et à prix accessibles, à sentir chez vous avant de choisir.</p>
-	<div class="boutons"><a class="btn" href="<?php echo esc_url(aura_url('parfums/liste-des-parfums')); ?>">Recevoir la liste</a><a class="btn lign" href="<?php echo esc_url(aura_url('parfums/mallette-voyageuse')); ?>">Réserver une Mallette</a></div>
+	<div class="boutons"><a class="btn" href="<?php echo esc_url(aura_url('parfums/trouver-mon-parfum')); ?>">Trouver mon parfum</a><a class="btn lign" href="<?php echo esc_url(aura_url('parfums/mallette-voyageuse')); ?>">Réserver une Mallette</a></div>
 </div></section>
 
 <section><div class="wrap">

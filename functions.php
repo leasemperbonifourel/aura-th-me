@@ -112,13 +112,13 @@ function aura_form() {
 	if (!isset($_POST['_aura']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_aura'])), 'aura_form') || !empty($_POST['site'])) {
 		wp_safe_redirect(add_query_arg('envoi', 'erreur', $retour) . '#formulaire'); exit;
 	}
-	$types = ['Réservation de la Mallette Voyageuse', 'Demande de la liste des parfums', 'Message depuis le Concept Store'];
+	$types = ['Réservation de la Mallette Voyageuse', 'Demande de la liste des parfums', 'Message depuis le Concept Store', 'Ma sélection « Trouver mon parfum »'];
 	$type = in_array(wp_unslash($_POST['type'] ?? ''), $types, true) ? wp_unslash($_POST['type']) : 'Message depuis le site';
 	$nom = sanitize_text_field(wp_unslash($_POST['nom'] ?? ''));
 	$email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
 	$ok = false;
 	if ($nom && is_email($email)) {
-		$libelles = ['structure' => 'Structure', 'telephone' => 'Téléphone', 'commune' => 'Commune', 'duree' => 'Durée souhaitée', 'date' => 'Date souhaitée', 'option' => 'Option', 'envoi_par' => 'Recevoir la liste par'];
+		$libelles = ['structure' => 'Structure', 'telephone' => 'Téléphone', 'commune' => 'Commune', 'duree' => 'Durée souhaitée', 'date' => 'Date souhaitée', 'option' => 'Option', 'envoi_par' => 'Recevoir la liste par', 'resultat' => 'Résultat du questionnaire'];
 		$corps = "$type\n\nNom : $nom\nE-mail : $email\n";
 		foreach ($libelles as $k => $l) {
 			$v = sanitize_text_field(wp_unslash($_POST[$k] ?? ''));
@@ -174,22 +174,23 @@ add_action('woocommerce_order_status_completed', function ($order_id) {
 	while ($total >= AURA_POINTS_PALIER) { $total -= AURA_POINTS_PALIER; aura_bon($uid); }
 	update_user_meta($uid, 'aura_points', $total);
 });
-function aura_bon($uid) {
+function aura_bon($uid, $montant = AURA_POINTS_REMISE, $libelle = 'Bon fidélité Aura') {
 	$u = get_userdata($uid);
 	if (!$u) return;
 	$c = new WC_Coupon();
 	$c->set_code('AURA-' . strtoupper(wp_generate_password(6, false)));
 	$c->set_discount_type('fixed_cart');
-	$c->set_amount(AURA_POINTS_REMISE);
+	$c->set_amount($montant);
 	$c->set_usage_limit(1);
 	$c->set_individual_use(true);
 	$c->set_email_restrictions([$u->user_email]);
 	$c->set_date_expires(strtotime('+12 months'));
-	$c->set_description('Bon fidélité Aura');
+	$c->set_description($libelle);
 	$c->save();
 	$bons = (array) get_user_meta($uid, 'aura_bons', true);
 	$bons[] = $c->get_code();
 	update_user_meta($uid, 'aura_bons', array_filter($bons));
+	return $c->get_code();
 }
 add_action('woocommerce_account_dashboard', function () {
 	$uid = get_current_user_id();
@@ -397,3 +398,5 @@ function aura_texte($quoi) {
 <!-- wp:heading --><h2>8. Médiation et litiges</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>En cas de litige, contactez-nous d\'abord à ' . AURA_EMAIL . '. À défaut de solution amiable, vous pouvez recourir gratuitement au médiateur de la consommation : ' . $med . '. Le droit français s\'applique.</p><!-- /wp:paragraph -->';
 }
+
+require get_template_directory() . '/inc-plus.php';
