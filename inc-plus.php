@@ -340,3 +340,9 @@ add_action('init', function () {
 	}
 	update_option('aura_cgv_plus', '1');
 }, 47);
+
+/* Nom du site : « Aura » quand WordPress a gardé le nom de domaine par défaut */
+add_action('init', function () {
+	$n = get_option('blogname');
+	if ($n === '' || strpos($n, '.') !== false) update_option('blogname', 'Aura');
+}, 5);
