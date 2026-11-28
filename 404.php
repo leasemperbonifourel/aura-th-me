@@ -1,0 +1,1 @@
+<?php get_header(); lfs_tete('Page introuvable', 'Cette page <em>n\'existe pas</em>', 'Elle a peut-être changé d\'adresse. Voici quelques pistes pour retrouver votre chemin.', lfs_bouton('Retour à l\'accueil', home_url('/'), 'clair') . lfs_bouton('Plan du site', lfs_url('plan-du-site'), 'ligne-clair')); get_footer();
