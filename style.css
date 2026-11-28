@@ -496,3 +496,4 @@ input[type=file]::file-selector-button{margin-right:12px;padding:9px 16px;border
 .soutien>span:first-child{font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
 .soutien-logo{display:inline-flex;padding:10px 16px;background:#fff}
 .soutien-logo img{height:30px;width:auto}
+.soutien-logo{padding:0;background:none;border-radius:0}.soutien-logo img{height:32px}
