@@ -8,7 +8,7 @@ lfs_tete('Une marque LFS &amp; CO · Beauté et parfums', 'Aura', 'Parfums d\'in
 		<li><strong>Dès 32 €</strong><span>Des parfums d'inspiration à prix accessibles, TTC.</span></li>
 		<li><strong>Fabriqués en France et en Europe</strong><span>Aucun test sur les animaux.</span></li>
 		<li><strong>Livraison offerte</strong><span>Partout, en Ardèche comme ailleurs.</span></li>
-		<li><strong>Paiement sécurisé</strong><span>Carte bancaire, Wero, lien de paiement, espèces, virement, et en 3 fois sans frais avec Alma.</span></li>
+		<li><strong>Paiement sécurisé</strong><span>Carte bancaire, Wero, espèces, virement, et en 3 fois sans frais avec Alma.</span></li>
 	</ul>
 </div></section>
 <section class="band ivoire"><div class="wrap">
