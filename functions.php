@@ -8,7 +8,7 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AW_V', '3.1.0');
+define('AW_V', '3.1.1');
 define('AW_EMAIL', 'ardeweb@leafourelsandco.fr');
 define('AW_TEL', '06 85 19 07 62');
 define('AW_RDV', 'https://calendly.com/contact-leafourelsandco/prise-de-rendez-vous');

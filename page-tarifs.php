@@ -91,7 +91,7 @@ $objets = [
 <section id="objets" class="fond"><div class="wrap">
 	<p class="sur">Objets publicitaires</p><h2>Votre marque, <em>en main</em></h2>
 	<p class="intro">Prix unitaires TTC, marquage de votre logo inclus. Plus la quantité est grande, plus le prix baisse.</p>
-	<div class="tableau"><table>
+	<div class="tableau tableau-objets"><table>
 		<thead><tr><th>Objet</th><th>Marquage</th><th>Minimum</th><th>À partir de</th></tr></thead>
 		<tbody><?php foreach ($objets as $o) echo '<tr><td><strong>' . esc_html($o[0]) . '</strong></td><td>' . esc_html($o[1]) . '</td><td>' . esc_html($o[2]) . '</td><td class="montant">' . esc_html($o[3]) . '</td></tr>'; ?></tbody>
 	</table></div>
