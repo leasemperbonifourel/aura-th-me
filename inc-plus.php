@@ -373,3 +373,25 @@ add_action('init', function () {
 	}
 	update_option('aura_soutien_region', '1');
 }, 48);
+
+/* ================================================================
+   Icônes des moyens de paiement
+   ================================================================ */
+function aura_icones_paiement($cls = '') {
+	$s = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+	$moyens = [
+		'Carte bancaire' => '<svg viewBox="0 0 32 24" ' . $s . '><rect x="2" y="3" width="28" height="18" rx="3"/><path d="M2 9h28"/><path d="M6 16h6"/><rect x="22" y="13.5" width="4.5" height="4" rx="1"/></svg>',
+		'Wero' => '<span class="txt">Wero</span>',
+		'Lien de paiement sécurisé' => '<svg viewBox="0 0 32 24" ' . $s . '><path d="M13.5 14.5a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M18.5 9.5a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg>',
+		'Virement bancaire' => '<svg viewBox="0 0 32 24" ' . $s . '><path d="M4 9 16 3l12 6"/><path d="M5 9h22"/><path d="M8 11v7M13 11v7M19 11v7M24 11v7"/><path d="M4 21h24"/></svg>',
+		'Espèces' => '<svg viewBox="0 0 32 24" ' . $s . '><rect x="2" y="5" width="28" height="14" rx="2"/><circle cx="16" cy="12" r="3.2"/><path d="M6.5 9v6M25.5 9v6"/></svg>',
+	];
+	$h = '<ul class="icones-paiement ' . esc_attr($cls) . '" aria-label="Moyens de paiement acceptés">';
+	foreach ($moyens as $l => $svg) $h .= '<li title="' . esc_attr($l) . '">' . $svg . '<span class="sr">' . esc_html($l) . '</span></li>';
+	$h .= '<li class="ic-alma" title="Paiement en 3 fois sans frais avec Alma"><span class="x3" aria-hidden="true">3×</span><img src="' . esc_url(get_template_directory_uri() . '/assets/alma.png') . '" alt="" width="44" height="12"><span class="sr">Paiement en 3 fois sans frais avec Alma</span></li>';
+	return $h . '</ul>';
+}
+/* Sur la fiche produit, sous le bouton d'ajout au panier */
+add_action('woocommerce_single_product_summary', function () {
+	echo '<div class="paiement-produit"><p class="petit"><strong>Paiement sécurisé</strong> · livraison offerte partout</p>' . aura_icones_paiement() . '</div>';
+}, 35);

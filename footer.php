@@ -29,7 +29,7 @@
 	</div>
 	<div class="pied-infos">
 		<span>Livraison offerte partout</span>
-		<span>Paiement sécurisé : carte bancaire, Wero, lien de paiement, virement, espèces, 3× sans frais avec Alma</span>
+		<span class="pied-paiement"><span>Paiement sécurisé</span><?php echo aura_icones_paiement('clair'); ?></span>
 		<span>Paiement à la commande · Prix TTC</span>
 	</div>
 	<div class="bas">
