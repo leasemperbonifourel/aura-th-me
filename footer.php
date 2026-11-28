@@ -4,7 +4,7 @@
 		<div class="pied-marque">
 			<span class="nom">Aura</span><?php echo aura_etoiles('etoiles'); ?>
 			<p>Parfums d'inspiration et concept store. Des produits choisis avec soin, fabriqués en France et en Europe, jamais testés sur les animaux.</p>
-			<p class="soutien"><span>Avec le soutien de</span><span class="soutien-logo"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/region-aura.png'); ?>" alt="La Région Auvergne-Rhône-Alpes" width="137" height="32"></span></p>
+			<p class="soutien"><span>Avec le soutien de</span><span class="soutien-logo"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/region-aura-clair.png'); ?>" alt="La Région Auvergne-Rhône-Alpes" width="137" height="32"></span></p>
 		</div>
 		<div>
 			<h4>Les Parfums</h4>
