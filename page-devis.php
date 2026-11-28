@@ -117,7 +117,7 @@ $envoi = $_GET['envoi'] ?? ''; ?>
 		<p class="petit">Prix TTC, TVA non applicable (art. 293 B du CGI). Estimation indicative : le devis définitif est établi après échange, gratuitement et sans engagement.</p>
 		<?php echo aw_icones_paiement('icones-paiement clair'); ?>
 		<p class="acompte">Après validation du devis, un acompte de 30 % du montant est demandé. Le solde est réglé à la livraison.</p>
-		<p class="petit">Vous préférez en parler ? <a href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prenez rendez-vous</a> ou appelez le <a href="tel:+33685190762"><?php echo AW_TEL; ?></a>.</p>
+		<p class="petit">Vous préférez en parler ? <a href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prenez rendez-vous</a> appelez le <a href="tel:+33685190762"><?php echo AW_TEL; ?></a> ou écrivez-nous sur <a href="<?php echo esc_url(aw_whatsapp('Bonjour Ardéweb, j\'ai une question sur mon devis.')); ?>" target="_blank" rel="noopener">WhatsApp</a>.</p>
 	</aside>
 	</div>
 <?php endif; ?>

@@ -8,11 +8,20 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AW_V', '3.1.1');
+define('AW_V', '3.2.0');
 define('AW_EMAIL', 'ardeweb@leafourelsandco.fr');
 define('AW_TEL', '06 85 19 07 62');
 define('AW_RDV', 'https://calendly.com/contact-leafourelsandco/prise-de-rendez-vous');
 define('AW_DOMAINE', 'ardeweb.fr');
+define('AW_WHATSAPP', '33685190762');
+
+/* Lien WhatsApp avec message prérempli */
+function aw_whatsapp($msg = 'Bonjour Ardéweb, j\'aimerais vous parler de mon projet.') {
+	return 'https://wa.me/' . AW_WHATSAPP . '?text=' . rawurlencode($msg);
+}
+function aw_icone_whatsapp() {
+	return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.6c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.3.3.5 0 .9-.7 1.7-1.7 1.7-2.9-.1-6.3-3.3-6.3-6.3 0-.4.1-.7.4-1z" fill="currentColor" stroke="none"/></svg>';
+}
 
 /* Ce thème sur mesure ne doit jamais être remplacé par un thème public du même nom */
 add_filter('site_transient_update_themes', function ($t) {

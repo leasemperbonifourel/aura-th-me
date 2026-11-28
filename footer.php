@@ -4,6 +4,7 @@
 	<div class="boutons">
 		<a class="btn clair" href="<?php echo esc_url(aw_url('devis')); ?>">Estimer mon projet</a>
 		<a class="btn lign-clair" href="<?php echo esc_url(AW_RDV); ?>" target="_blank" rel="noopener">Prendre rendez-vous</a>
+		<a class="btn lign-clair btn-wa" href="<?php echo esc_url(aw_whatsapp()); ?>" target="_blank" rel="noopener"><?php echo aw_icone_whatsapp(); ?>WhatsApp</a>
 	</div>
 </div></section>
 <footer class="pied"><div class="wrap">
@@ -16,7 +17,7 @@
 			<p><?php foreach (aw_poles() as $slug => $p) echo '<a href="' . esc_url(aw_url($slug)) . '">' . esc_html($p[0]) . '</a><br>'; ?></p>
 		</nav>
 		<div>
-			<p><a href="tel:+33685190762"><?php echo AW_TEL; ?></a><br><a href="mailto:<?php echo AW_EMAIL; ?>"><?php echo AW_EMAIL; ?></a><br><a href="<?php echo esc_url(aw_url('espace-client')); ?>">Espace client</a><br><a href="<?php echo esc_url(aw_url('a-propos')); ?>">À propos</a></p>
+			<p><a href="tel:+33685190762"><?php echo AW_TEL; ?></a> · <a href="<?php echo esc_url(aw_whatsapp()); ?>" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:<?php echo AW_EMAIL; ?>"><?php echo AW_EMAIL; ?></a><br><a href="<?php echo esc_url(aw_url('espace-client')); ?>">Espace client</a><br><a href="<?php echo esc_url(aw_url('a-propos')); ?>">À propos</a></p>
 		</div>
 	</div>
 	<div class="pied-milieu">
@@ -28,6 +29,7 @@
 		<span><a href="<?php echo esc_url(aw_url('mentions-legales')); ?>">Mentions légales</a> · <a href="<?php echo esc_url(aw_url('conditions-generales-de-vente')); ?>">CGV</a> · <a href="<?php echo esc_url(get_privacy_policy_url() ?: aw_url('politique-de-confidentialite')); ?>">RGPD</a></span>
 	</div>
 </div></footer>
+<a class="wa-flottant" href="<?php echo esc_url(aw_whatsapp()); ?>" target="_blank" rel="noopener" aria-label="Écrire à Ardéweb sur WhatsApp"><?php echo aw_icone_whatsapp(); ?><span>WhatsApp</span></a>
 <?php wp_footer(); ?>
 </body>
 </html>
