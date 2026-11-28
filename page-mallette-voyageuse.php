@@ -10,7 +10,7 @@
 <section><div class="wrap deux">
 	<div><p class="sur">Comment ça marche</p><h2>En quatre étapes</h2>
 		<div class="frise">
-			<div><strong>1. Vous réservez</strong>Remplissez le formulaire, nous vous recontactons pour fixer les dates.</div>
+			<div><strong>1. Vous réservez</strong>Choisissez vos dates dans le calendrier : la réservation est confirmée tout de suite par e-mail.</div>
 			<div><strong>2. Vous faites découvrir</strong>Famille, collègues, amis : chacun sent les parfums et note ses coups de cœur sur le bon de commande.</div>
 			<div><strong>3. Nous récupérons la Mallette</strong>À la fin du prêt, avec les bons de commande et les paiements.</div>
 			<div><strong>4. Nous préparons les commandes</strong>Livraison offerte, partout.</div>
