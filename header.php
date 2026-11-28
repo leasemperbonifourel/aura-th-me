@@ -34,7 +34,6 @@
 				<li><a href="<?php echo esc_url(get_term_link($t)); ?>"<?php echo is_tax('product_cat', $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html($t->name); ?></a></li>
 			<?php endforeach; ?>
 			<?php if ($cid = (int) get_option('aura_carte_cadeau_id')) : ?><li><a href="<?php echo esc_url(get_permalink($cid)); ?>">Cartes cadeaux</a></li><?php endif; ?>
-			<li><a href="<?php echo esc_url(aura_wc_url('myaccount')); ?>">Mon espace</a></li>
 		</ul>
 	<?php else : ?>
 		<ul>
@@ -48,8 +47,8 @@
 		</ul>
 	<?php endif; ?>
 	<p class="autre-univers">
-		<?php if ($u === 'shop') : ?><a href="<?php echo esc_url(aura_url('parfums')); ?>">Découvrir l'univers Parfums →</a>
-		<?php else : ?><a href="<?php echo esc_url(aura_url('concept-store')); ?>">Découvrir le Concept Store →</a><?php endif; ?>
+		<?php if ($u === 'shop') : ?><a href="<?php echo esc_url(aura_url('parfums')); ?>">Univers Parfums →</a>
+		<?php else : ?><a href="<?php echo esc_url(aura_url('concept-store')); ?>">Concept Store →</a><?php endif; ?>
 	</p>
 </div></nav>
 </header>

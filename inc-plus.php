@@ -346,3 +346,20 @@ add_action('init', function () {
 	$n = get_option('blogname');
 	if ($n === '' || strpos($n, '.') !== false) update_option('blogname', 'Aura');
 }, 5);
+
+/* Visuel de la carte cadeau quand le produit n'a pas encore d'image */
+add_action('init', function () {
+	$id = (int) get_option('aura_carte_cadeau_id');
+	if (!$id || get_option('aura_carte_img') === '1' || has_post_thumbnail($id) || !function_exists('wp_upload_dir')) return;
+	$src = get_template_directory() . '/assets/carte-cadeau.jpg';
+	$up = wp_upload_dir();
+	if (!file_exists($src) || !empty($up['error'])) return;
+	$dest = trailingslashit($up['path']) . 'carte-cadeau-aura.jpg';
+	if (!copy($src, $dest)) return;
+	$att = wp_insert_attachment(['post_mime_type' => 'image/jpeg', 'post_title' => 'Carte cadeau Aura', 'post_status' => 'inherit'], $dest, $id);
+	if (!$att || is_wp_error($att)) return;
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata($att, wp_generate_attachment_metadata($att, $dest));
+	set_post_thumbnail($id, $att);
+	update_option('aura_carte_img', '1');
+}, 60);

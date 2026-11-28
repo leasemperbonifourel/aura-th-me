@@ -9,7 +9,7 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AURA_V', '1.1.1');
+define('AURA_V', '1.2.0');
 define('AURA_EMAIL', 'contact@leafourelsandco.fr');
 define('AURA_TEL', '06 85 19 07 62');
 // Programme de fidélité : 1 point par euro dépensé ; chaque palier donne un bon d'achat
@@ -191,6 +191,11 @@ function aura_bon($uid, $montant = AURA_POINTS_REMISE, $libelle = 'Bon fidélit�
 	$bons[] = $c->get_code();
 	update_user_meta($uid, 'aura_bons', array_filter($bons));
 	return $c->get_code();
+}
+/* Les styles par défaut de WooCommerce sont remplacés par ceux du thème */
+add_filter('woocommerce_enqueue_styles', '__return_empty_array');
+foreach (['orders' => 'Mes commandes', 'view-order' => 'Ma commande', 'edit-address' => 'Mes adresses', 'edit-account' => 'Mes informations', 'payment-methods' => 'Moyens de paiement', 'lost-password' => 'Mot de passe oublié'] as $ep => $titre) {
+	add_filter('woocommerce_endpoint_' . $ep . '_title', fn() => $titre);
 }
 add_action('woocommerce_account_dashboard', function () {
 	$uid = get_current_user_id();

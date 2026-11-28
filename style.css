@@ -371,3 +371,213 @@ ul.products::before,ul.products::after{content:none!important;display:none!impor
 .single-product form.cart .woocommerce-variation-add-to-cart{display:flex;flex-wrap:wrap;gap:12px;width:100%}
 .cal-legende span{margin-right:4px}
 .cal-legende{gap:8px 16px}
+
+/* =====================================================================
+   WooCommerce — finitions (les styles par défaut de WooCommerce sont désactivés)
+   ===================================================================== */
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.woocommerce::before,.woocommerce::after,.woocommerce-page::before,.col2-set::before,.col2-set::after,.u-columns::before,.u-columns::after{content:none!important;display:none!important}
+.clear{clear:both}
+abbr.required,.required{color:var(--terre);text-decoration:none;border:0}
+/* Boutons WooCommerce (classiques et blocs) */
+.woocommerce .button,.woocommerce button.button,.woocommerce a.button,.woocommerce input.button,.woocommerce button[type=submit],.woocommerce-Button,.woocommerce .button.alt,.wc-block-components-button:not(.is-link),.wp-block-button__link,.wc-block-grid__product-add-to-cart .wp-block-button__link{
+	display:inline-flex!important;align-items:center;justify-content:center;gap:8px;padding:13px 24px!important;border-radius:999px!important;border:1px solid var(--accent)!important;
+	background:var(--accent)!important;color:#fff!important;font:600 .9rem/1.2 var(--sans)!important;letter-spacing:.02em;text-decoration:none!important;cursor:pointer;opacity:1!important;box-shadow:none!important;transition:background .2s,border-color .2s,transform .2s;width:auto;white-space:nowrap}
+.woocommerce .button:hover,.woocommerce button.button:hover,.woocommerce a.button:hover,.woocommerce-Button:hover,.wc-block-components-button:not(.is-link):hover,.wp-block-button__link:hover{background:var(--sombre)!important;border-color:var(--sombre)!important;transform:translateY(-1px)}
+.woocommerce .button:disabled,.woocommerce button.button:disabled{opacity:.5!important;cursor:not-allowed;transform:none}
+.woocommerce .button.view,.woocommerce-orders-table .button,.woocommerce-Address .edit,.woocommerce-message .button,.woocommerce-info .button{padding:9px 18px!important;font-size:.82rem!important;background:transparent!important;color:var(--accent)!important}
+.woocommerce .button.view:hover,.woocommerce-orders-table .button:hover,.woocommerce-message .button:hover,.woocommerce-info .button:hover{background:var(--accent)!important;color:#fff!important}
+/* Champs */
+.woocommerce form .form-row{display:grid;gap:7px;margin:0 0 18px;padding:0;width:100%}
+.woocommerce form .form-row-first,.woocommerce form .form-row-last{width:100%}
+.woocommerce form .form-row .input-text,.woocommerce form .form-row select{width:100%}
+.woocommerce form .form-row em,.woocommerce-form-row em{font-size:.84rem;font-style:normal;color:var(--doux-texte)}
+.woocommerce form .form-row .woocommerce-input-wrapper{display:block;width:100%}
+.woocommerce form fieldset{border:1px solid var(--filet);border-radius:var(--r);padding:20px 22px 6px;margin:8px 0 22px;min-width:0}
+.woocommerce form fieldset legend{padding:0 8px;font:500 1.15rem/1 var(--serif);color:var(--texte)}
+.password-input{position:relative;display:block;width:100%}
+.password-input input{padding-right:48px!important}
+.show-password-input{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:transparent;cursor:pointer;color:var(--doux-texte)}
+.show-password-input::before{content:"";display:block;width:20px;height:20px;margin:auto;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
+.show-password-input.display-password{color:var(--accent)}
+.woocommerce-password-strength{font-size:.84rem;padding:8px 12px;border-radius:8px;background:var(--beige);margin-top:6px}
+.woocommerce-password-hint{font-size:.82rem;color:var(--doux-texte)}
+/* Messages */
+.woocommerce-notices-wrapper:empty{display:none}
+.woocommerce-message,.woocommerce-info,.woocommerce-error,.woocommerce-notice{font-size:.95rem;line-height:1.5}
+.woocommerce-message::before,.woocommerce-info::before,.woocommerce-error::before{content:none}
+.woocommerce-error li{list-style:none}
+
+/* ---------- Espace client ---------- */
+.woocommerce-account .boutique,.woocommerce-account .page-wc{padding-top:clamp(36px,5vw,64px)}
+.woocommerce-account.logged-in .page-wc .woocommerce,.woocommerce-account.logged-in .boutique .woocommerce{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.woocommerce-account .woocommerce > .woocommerce-notices-wrapper{grid-column:1/-1}
+.woocommerce-MyAccount-navigation,.woocommerce-MyAccount-content{float:none!important;width:auto!important;margin:0!important}
+.woocommerce-MyAccount-navigation{grid-column:1}
+.woocommerce-MyAccount-content{grid-column:2;min-width:0}
+.woocommerce-MyAccount-navigation ul{list-style:none;margin:0;padding:8px;background:#fff;border:1px solid var(--filet);border-radius:18px;position:sticky;top:24px;display:grid;gap:2px}
+.woocommerce-MyAccount-navigation li{margin:0}
+.woocommerce-MyAccount-navigation a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;text-decoration:none;color:var(--doux-texte);font:500 .93rem/1.3 var(--sans)}
+.woocommerce-MyAccount-navigation-link--customer-logout{margin-top:6px!important;padding-top:6px;border-top:1px solid var(--filet)}
+.woocommerce-MyAccount-navigation-link--customer-logout a{color:var(--terre)}
+.woocommerce-MyAccount-content > h2,.woocommerce-MyAccount-content > h3,.woocommerce-MyAccount-content > p:first-child{margin-top:0}
+.woocommerce-MyAccount-content > p{max-width:64ch}
+/* Tableau de bord */
+.compte-accueil h2{font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:8px}
+.compte-accueil .petit{max-width:60ch}
+.compte-raccourcis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.compte-raccourcis a{display:grid;gap:4px;padding:20px 22px;background:#fff;border:1px solid var(--filet);border-radius:16px;text-decoration:none;color:var(--texte);transition:border-color .2s,transform .2s}
+.compte-raccourcis a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.compte-raccourcis strong{font:500 1.12rem/1.2 var(--serif)}
+.compte-raccourcis span{font-size:.86rem;color:var(--doux-texte)}
+.compte-blocs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:18px}
+.compte-blocs > *{margin:0!important;min-width:0}
+.compte-blocs .fidelite,.compte-blocs .parrainage{padding:clamp(24px,3vw,32px)}
+.parrainage{background:#fff;border:1px solid var(--filet);border-radius:20px}
+.parrainage h3{font-size:1.5rem;margin-bottom:10px}
+.lien-parrain{display:flex;gap:8px;margin:16px 0 10px}
+.lien-parrain input{flex:1;min-width:0;font-size:.86rem!important;padding:12px 14px!important;background:var(--creme)!important}
+.lien-parrain .button{flex:0 0 auto}
+/* Commandes */
+.woocommerce-orders-table,.woocommerce-table--order-details,.woocommerce-table--customer-details{width:100%}
+table.shop_table{border-collapse:separate;border-spacing:0}
+table.shop_table tr:last-child td{border-bottom:0}
+table.shop_table td{font-size:.95rem;vertical-align:middle}
+.woocommerce-orders-table__cell-order-number a{font-weight:700;text-decoration:none}
+.woocommerce-orders-table__cell-order-actions{text-align:right!important}
+mark.order-status,mark.order-number,mark.order-date{background:none;color:var(--texte);font-weight:600}
+.woocommerce-order-details,.woocommerce-customer-details{margin-top:34px}
+.woocommerce-order-details__title,.woocommerce-column__title{font-size:1.5rem}
+.woocommerce-customer-details address{font-style:normal;background:#fff;border:1px solid var(--filet);border-radius:var(--r);padding:20px 22px;line-height:1.7}
+/* Adresses */
+.woocommerce-Addresses,.woocommerce-Addresses.col2-set{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.woocommerce-Addresses .woocommerce-Address{float:none!important;width:auto!important;margin:0!important;display:flex;flex-direction:column;gap:10px}
+.woocommerce-Address-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.woocommerce-Address-title h2,.woocommerce-Address-title h3{font-size:1.35rem;margin:0}
+.woocommerce-Address-title .edit{text-decoration:none;font-weight:600;font-size:.86rem;padding:8px 16px;border:1px solid var(--accent);border-radius:999px;color:var(--accent)}
+.woocommerce-Address-title .edit:hover{background:var(--accent);color:#fff}
+.woocommerce-Address address{font-style:normal;color:var(--doux-texte);line-height:1.7}
+/* Formulaires du compte : deux colonnes sur grand écran */
+.woocommerce-EditAccountForm,.woocommerce-address-fields__field-wrapper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;max-width:760px}
+.woocommerce-EditAccountForm > *,.woocommerce-address-fields__field-wrapper > *{grid-column:1/-1}
+.woocommerce-EditAccountForm > .form-row-first,.woocommerce-address-fields__field-wrapper > .form-row-first{grid-column:1}
+.woocommerce-EditAccountForm > .form-row-last,.woocommerce-address-fields__field-wrapper > .form-row-last{grid-column:2}
+.woocommerce-EditAccountForm .clear{display:none}
+.woocommerce-EditAccountForm > p:last-of-type,.woocommerce-address-fields > p{margin-top:6px}
+/* Connexion / inscription */
+.woocommerce-account:not(.logged-in) .page-wc .woocommerce,.woocommerce-account:not(.logged-in) .boutique .woocommerce{display:block;max-width:980px;margin-inline:auto}
+#customer_login.u-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#customer_login .u-column1,#customer_login .u-column2{float:none!important;width:auto!important;margin:0!important}
+#customer_login h2{font-size:1.7rem}
+.woocommerce-form-login .woocommerce-form-login__rememberme{margin:4px 0 14px}
+.woocommerce-LostPassword{margin:12px 0 0;font-size:.9rem}
+.woocommerce-privacy-policy-text{font-size:.84rem;color:var(--doux-texte)}
+/* Boutique : grille plus aérée sur grand écran */
+@media (min-width:1100px){ul.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 24px}}
+ul.products li.product a img{aspect-ratio:1/1}
+ul.products li.product .button{margin-top:12px;padding:10px 18px!important;font-size:.82rem!important;background:transparent!important;color:var(--accent)!important}
+ul.products li.product .button:hover{background:var(--accent)!important;color:#fff!important}
+ul.products li.product .added_to_cart{display:inline-block;margin:10px 0 0 10px;font-size:.84rem;font-weight:600}
+.woocommerce-result-count{float:left;line-height:44px;margin:0 0 24px}
+.woocommerce-ordering{float:right}
+.woocommerce-products-header{display:none}
+/* Panier / commande en blocs */
+.wp-block-woocommerce-product-new .wc-block-grid__products,.wc-block-grid__products{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0!important;padding:0;list-style:none}
+.wc-block-grid__product{width:auto!important;max-width:none!important;flex:none!important;margin:0!important;padding:0!important;border:0!important;text-align:left!important}
+.wc-block-grid__product-image img{border-radius:var(--r);aspect-ratio:1/1;object-fit:cover}
+.wc-block-grid__product-title{font:500 1.05rem/1.3 var(--serif)!important;color:var(--texte)!important;margin:12px 0 4px!important}
+.wc-block-grid__product-link{text-decoration:none!important}
+.wc-block-grid__product-price{color:var(--accent)!important;font-weight:600}
+.wc-block-grid__product-add-to-cart .wp-block-button__link{padding:9px 18px!important;font-size:.82rem!important;background:transparent!important;color:var(--accent)!important;margin-top:10px}
+.wc-block-cart__empty-cart__title,.wp-block-woocommerce-empty-cart-block h2{font:400 clamp(1.7rem,3vw,2.3rem)/1.2 var(--serif)!important}
+.wp-block-woocommerce-empty-cart-block .wp-block-separator{border:0;border-top:1px solid var(--filet);max-width:120px;margin:34px auto}
+.wc-block-components-text-input input,.wc-block-components-combobox .wc-block-components-combobox-control input,.wc-blocks-components-select__select{border-radius:12px!important;border-color:var(--filet)!important;background:#fff!important}
+.wc-block-components-text-input.is-active input,.wc-block-components-text-input input:focus{border-color:var(--accent2)!important;box-shadow:0 0 0 3px rgba(160,122,79,.18)!important}
+.wc-block-components-checkout-step__title,.wc-block-cart__totals-title{font:500 1.3rem/1.2 var(--serif)!important;text-transform:none!important;letter-spacing:0!important}
+.wc-block-components-sidebar{background:#fff;border:1px solid var(--filet);border-radius:18px;padding:22px!important}
+.wc-block-cart-items{border-color:var(--filet)!important}
+.wc-block-cart-item__image img{border-radius:10px}
+.wc-block-components-quantity-selector{border-radius:999px!important;border-color:var(--filet)!important;overflow:hidden}
+@media (max-width:1100px){.wc-block-grid__products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* En-tête : sous-menu sur une seule ligne */
+.sous-menu .wrap{gap:20px}
+.sous-menu ul{flex:1;min-width:0;flex-wrap:nowrap;gap:0 22px;overflow-x:auto;scrollbar-width:none}
+.sous-menu ul::-webkit-scrollbar{display:none}
+.sous-menu li{flex:0 0 auto}
+.sous-menu a{white-space:nowrap}
+.autre-univers{flex:0 0 auto;white-space:nowrap}
+.rayons{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+/* Tablette et téléphone */
+@media (max-width:1000px){
+	.woocommerce-account.logged-in .page-wc .woocommerce,.woocommerce-account.logged-in .boutique .woocommerce{grid-template-columns:minmax(0,1fr);gap:22px}
+	.woocommerce-MyAccount-navigation,.woocommerce-MyAccount-content{grid-column:1}
+	.woocommerce-MyAccount-navigation ul{position:static;display:flex;overflow-x:auto;gap:4px;scrollbar-width:none;padding:6px}
+	.woocommerce-MyAccount-navigation ul::-webkit-scrollbar{display:none}
+	.woocommerce-MyAccount-navigation li{flex:0 0 auto}
+	.woocommerce-MyAccount-navigation a{white-space:nowrap;padding:10px 14px}
+	.woocommerce-MyAccount-navigation-link--customer-logout{margin:0!important;padding:0;border:0}
+	.compte-blocs{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+	.sous-menu ul{flex-wrap:wrap;overflow:visible}
+	.sous-menu li{flex:auto}
+	.sous-menu a{white-space:normal}
+	.autre-univers{white-space:normal}
+}
+@media (max-width:640px){
+	.compte-raccourcis,.woocommerce-Addresses,.woocommerce-Addresses.col2-set,#customer_login.u-columns,.woocommerce-EditAccountForm,.woocommerce-address-fields__field-wrapper{grid-template-columns:minmax(0,1fr)!important}
+	.woocommerce-EditAccountForm > .form-row-first,.woocommerce-EditAccountForm > .form-row-last,.woocommerce-address-fields__field-wrapper > .form-row-first,.woocommerce-address-fields__field-wrapper > .form-row-last{grid-column:1}
+	.lien-parrain{flex-direction:column}
+	.lien-parrain .button{width:100%}
+	/* Commandes en cartes */
+	.woocommerce-orders-table thead{display:none}
+	.woocommerce-orders-table,.woocommerce-orders-table tbody,.woocommerce-orders-table tr,.woocommerce-orders-table td{display:block;width:100%}
+	.woocommerce-orders-table tr{padding:14px 16px;border-bottom:1px solid var(--filet)}
+	.woocommerce-orders-table tr:last-child{border-bottom:0}
+	.woocommerce-orders-table td{border:0!important;padding:3px 0!important;text-align:left!important;display:flex;justify-content:space-between;gap:12px}
+	.woocommerce-orders-table td::before{content:attr(data-title);font-weight:600;color:var(--doux-texte);font-size:.82rem}
+	.woocommerce-orders-table td.woocommerce-orders-table__cell-order-actions::before{content:none}
+	.woocommerce-orders-table td.woocommerce-orders-table__cell-order-actions{justify-content:flex-start;padding-top:10px!important}
+	.woocommerce-result-count,.woocommerce-ordering{float:none;line-height:1.4}
+	.wc-block-grid__products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px}
+}
+/* Finitions — libellés, commande, boutique, fiche produit */
+.woocommerce form .form-row label{display:block;line-height:1.4}
+.woocommerce form .form-row label .required{margin-left:2px}
+.woocommerce form .form-row label.woocommerce-form__label-for-checkbox{display:flex}
+table.shop_table tbody th,table.shop_table tfoot th{font:600 .9rem/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--texte);background:#fff}
+table.shop_table tfoot th,table.shop_table tfoot td{background:var(--creme)}
+.woocommerce-table--order-details .product-name a{text-decoration:none;font-weight:600;color:var(--texte)}
+.woocommerce-order-details{margin-top:22px}
+.woocommerce-order-details .order-again{margin-top:16px}
+.woocommerce-customer-details{margin-top:30px}
+.woocommerce-customer-details .col2-set,.woocommerce-columns--addresses{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.woocommerce-customer-details .col-1,.woocommerce-customer-details .col-2,.woocommerce-column{float:none!important;width:auto!important;margin:0!important}
+.woocommerce-customer-details address p{margin:6px 0 0}
+.woocommerce-MyAccount-content > p:first-child mark{background:none;font-weight:700;color:var(--texte)}
+ul.products li.product{display:flex;flex-direction:column;align-items:flex-start}
+ul.products li.product .woocommerce-LoopProduct-link{display:block;width:100%}
+ul.products li.product .price{display:block;margin-top:2px}
+.woocommerce-product-gallery__trigger{text-indent:0;font-size:0;color:var(--marron);box-shadow:var(--ombre)}
+.woocommerce-product-gallery__trigger::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") center/contain no-repeat}
+.woocommerce-product-gallery__trigger img{display:none}
+table.variations{width:100%;border-collapse:collapse}
+table.variations th,table.variations td{padding:0 0 12px;vertical-align:middle;text-align:left}
+table.variations th.label{width:110px;font:600 .86rem/1.3 var(--sans);color:var(--marron)}
+.reset_variations{font-size:.84rem;margin-left:10px}
+.woocommerce-variation-price .price{font-size:1.3rem!important;margin:4px 0 14px}
+.single-product .product_meta .sku_wrapper{display:none}
+.single-product form.cart .quantity input{height:48px}
+.rayon strong{font-size:1.02rem}
+@media (max-width:640px){.woocommerce-customer-details .col2-set,.woocommerce-columns--addresses{grid-template-columns:minmax(0,1fr)}table.variations th.label{width:auto;display:block;padding-bottom:6px}}
+.sous-menu ul{gap:0 18px}
+.sous-menu a{font-size:.86rem}
+@media (min-width:861px) and (max-width:1180px){
+	.sous-menu ul{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:40px}
+}
+.woocommerce section,.wp-block-woocommerce-cart section,.wp-block-woocommerce-checkout section{padding:0}
+.woocommerce-MyAccount-content h2,.woocommerce-MyAccount-content h3{margin-top:0}
+.woocommerce-order-details__title,.woocommerce-column__title{margin:0 0 14px}
+@media (max-width:1000px){.woocommerce-MyAccount-navigation ul{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:36px}}
+@media (max-width:1200px){.compte-blocs{grid-template-columns:minmax(0,1fr)}}
+.single-product .boutique{padding-top:clamp(40px,5vw,72px)}

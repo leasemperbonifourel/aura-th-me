@@ -38,6 +38,7 @@
 	var pris = JSON.parse(f.dataset.pris || '[]'), grille = f.querySelector('.cal-jours'), titre = f.querySelector('.cal-mois'), debut = f.querySelector('input[name=debut]'), duree = f.querySelector('select[name=duree]'), periode = f.querySelector('.resa-periode'), envoi = f.querySelector('button[type=submit]');
 	var auj = new Date(); auj.setHours(0, 0, 0, 0);
 	var mois = new Date(auj.getFullYear(), auj.getMonth(), 1), choix = null;
+	if (new Date(auj.getFullYear(), auj.getMonth() + 1, 0).getDate() - auj.getDate() < 7) mois.setMonth(mois.getMonth() + 1);
 	var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 	var lisible = function (d) { return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); };
 	function plage(d) { var r = [], n = +duree.value; for (var i = 0; i < n; i++) { var x = new Date(d); x.setDate(x.getDate() + i); r.push(iso(x)); } return r; }
