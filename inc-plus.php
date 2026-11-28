@@ -363,3 +363,13 @@ add_action('init', function () {
 	set_post_thumbnail($id, $att);
 	update_option('aura_carte_img', '1');
 }, 60);
+
+/* Mention du soutien de la Région dans les mentions légales */
+add_action('init', function () {
+	if (get_option('aura_soutien_region') === '1') return;
+	$p = get_page_by_path('mentions-legales');
+	if ($p && strpos($p->post_content, 'Auvergne-Rhône-Alpes') === false) {
+		wp_update_post(['ID' => $p->ID, 'post_content' => $p->post_content . '<!-- wp:heading --><h2>Soutien</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Aura bénéficie du soutien de la Région Auvergne-Rhône-Alpes.</p><!-- /wp:paragraph -->']);
+	}
+	update_option('aura_soutien_region', '1');
+}, 48);
