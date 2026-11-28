@@ -9,7 +9,7 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AURA_V', '1.1.0');
+define('AURA_V', '1.1.1');
 define('AURA_EMAIL', 'contact@leafourelsandco.fr');
 define('AURA_TEL', '06 85 19 07 62');
 // Programme de fidélité : 1 point par euro dépensé ; chaque palier donne un bon d'achat
