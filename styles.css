@@ -130,7 +130,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .encart.sombre{background:var(--foret)}
 
 /* À la une */
-.une{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:20px}
+.une{display:grid;grid-template-columns:repeat(auto-fit, minmax(260px,1fr));gap:20px}
 .une article{background:var(--ivoire);padding:28px;display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--cuivre)}
 .une .date{font-family:var(--serif);font-size:22px;color:var(--cuivre)}
 .une p{font-size:16px}
