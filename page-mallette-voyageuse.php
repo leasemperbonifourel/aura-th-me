@@ -59,4 +59,4 @@
 	</form>
 </div></section>
 
-<?php wp_enqueue_script('aura-plus', get_template_directory_uri() . '/assets/aura-plus.js', [], AURA_V, true); <?php get_footer();
+<?php wp_enqueue_script('aura-plus', get_template_directory_uri() . '/assets/aura-plus.js', [], AURA_V, true); get_footer();
