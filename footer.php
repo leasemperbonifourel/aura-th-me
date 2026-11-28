@@ -4,6 +4,7 @@
 		<div class="pied-marque">
 			<img src="<?php echo esc_url(lfs_img('lfs-logo-clair.svg')); ?>" alt="Léa FOURELS &amp; CO" width="140" height="50">
 			<p>Relier les talents, les métiers et les personnes. Un groupe familial ardéchois : création web, beauté et solidarité.</p>
+			<p class="soutien"><span>Avec le soutien de</span><span class="soutien-logo"><img src="<?php echo esc_url(lfs_img('region-aura.png')); ?>" alt="La Région Auvergne-Rhône-Alpes" width="137" height="32"></span></p>
 			<div class="pied-lettre"><p class="etiquette">La lettre du groupe</p><?php echo lfs_formulaire_lettre(); ?></div>
 		</div>
 		<div>

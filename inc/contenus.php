@@ -92,12 +92,25 @@ add_action('init', function () {
 	update_option('lfs_setup', LFS_V);
 }, 30);
 
+/* Mention du soutien de la Région (sites déjà installés) */
+add_action('init', function () {
+	if (get_option('lfs_soutien_region') === '1') return;
+	$p = get_page_by_path('mentions-legales');
+	if ($p && strpos($p->post_content, 'Auvergne-Rhône-Alpes') === false) {
+		$c = str_replace(lfs_h('Crédits'), lfs_h('Soutien') . lfs_p('Léa FOURELS &amp; CO et sa marque Aura bénéficient du soutien de la Région Auvergne-Rhône-Alpes.') . lfs_h('Crédits'), $p->post_content);
+		if ($c === $p->post_content) $c .= lfs_h('Soutien') . lfs_p('Léa FOURELS &amp; CO et sa marque Aura bénéficient du soutien de la Région Auvergne-Rhône-Alpes.');
+		wp_update_post(['ID' => $p->ID, 'post_content' => $c]);
+	}
+	update_option('lfs_soutien_region', '1');
+}, 31);
+
 function lfs_texte($quoi) {
 	if ($quoi === 'mentions') {
 		return lfs_h('Éditeur du site') . lfs_p('Léa FOURELS &amp; CO (LFS &amp; CO), regroupant les marques Ardéweb et Aura<br>Léa SEMPERBONI FOUREL, entreprise individuelle<br>' . LFS_ADRESSE . '<br>SIREN 995 067 261 · SIRET 995 067 261 00025 · RCS Aubenas<br>TVA non applicable, article 293 B du CGI<br>Téléphone : ' . LFS_TEL . ' · E-mail : ' . LFS_EMAIL . '<br>Directrice de la publication : Léa S.FOUREL')
 			. lfs_h('Hébergement') . lfs_p('Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre — www.hostinger.fr')
 			. lfs_h('Propriété intellectuelle') . lfs_p('Les marques Léa FOURELS &amp; CO, LFS &amp; CO, Ardéweb et Aura sont déposées. L\'ensemble des contenus de ce site (textes, logos, images, mise en page) appartient à Léa FOURELS &amp; CO. Toute reproduction sans autorisation écrite est interdite. Les éléments du kit presse peuvent être utilisés pour parler du groupe, sans être modifiés.')
 			. lfs_h('Données personnelles') . lfs_p('Le traitement des informations envoyées par les formulaires est détaillé dans notre politique de confidentialité.')
+			. lfs_h('Soutien') . lfs_p('Léa FOURELS &amp; CO et sa marque Aura bénéficient du soutien de la Région Auvergne-Rhône-Alpes.')
 			. lfs_h('Crédits') . lfs_p('Conception et réalisation du site : Ardéweb, marque du groupe.');
 	}
 	return lfs_p('Cette page explique quelles informations nous recueillons sur ce site, pourquoi, combien de temps nous les gardons et comment exercer vos droits.')

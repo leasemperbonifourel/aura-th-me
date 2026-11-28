@@ -11,7 +11,7 @@ lfs_tete('Nos engagements', 'Entreprendre <em>autrement</em>', 'Créer de la val
 	</ul>
 </div></section>
 <section class="band serre sombre"><div class="wrap recrute">
-	<div><p class="etiquette">Partenaires</p><h2>Ils agissent à nos côtés</h2><p>Carrefour France et Groupe U Coopérative soutiennent l'aide alimentaire de l'association Live &amp; Believe.</p></div>
+	<div><p class="etiquette">Partenaires</p><h2>Ils agissent à nos côtés</h2><p>La Région Auvergne-Rhône-Alpes soutient Léa FOURELS &amp; CO et sa marque Aura. Carrefour France et Groupe U Coopérative soutiennent l'aide alimentaire de l'association Live &amp; Believe.</p></div>
 	<?php echo lfs_bouton('Devenir partenaire', add_query_arg('sujet', 'partenariat', lfs_url('contact')) . '#formulaire', 'clair'); ?>
 </div></section>
 <?php get_footer();

@@ -491,3 +491,8 @@ input[type=file]::file-selector-button{margin-right:12px;padding:9px 16px;border
 }
 .nav-wa{display:none}
 @media (max-width:1024px){.nav-wa{display:block;margin-top:22px;border-bottom:0!important}.nav-wa .bouton{width:100%;min-height:52px}.nav-wa+.nav-contact{margin-top:10px}}
+/* Soutien de la Région */
+.soutien{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:24px 0 0!important}
+.soutien>span:first-child{font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+.soutien-logo{display:inline-flex;padding:10px 16px;background:#fff}
+.soutien-logo img{height:30px;width:auto}
