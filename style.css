@@ -522,3 +522,8 @@ img,video,svg,iframe{max-width:100%;height:auto}
 .wa-flottant:hover,.wa-flottant:focus-visible{background:var(--terre);color:#fff;transform:translateY(-2px)}
 @media (max-width:640px){.wa-flottant{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center}.wa-flottant span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media print{.wa-flottant{display:none}}
+/* Finitions */
+.fond .chemin .n{background:var(--brun);color:var(--creme)}
+.appel h2{max-width:720px;text-wrap:balance}
+.appel h2 em{white-space:nowrap}
+h1,h2{text-wrap:balance}
