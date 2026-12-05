@@ -8,7 +8,8 @@
 		</div>
 		<div>
 			<h4>Les Parfums</h4>
-			<p><a href="<?php echo esc_url(aura_url('parfums/parfums-d-inspiration')); ?>">Les parfums d'inspiration</a><br>
+			<p><a href="<?php echo esc_url(aura_url('catalogue')); ?>">Le catalogue</a><br>
+			<a href="<?php echo esc_url(aura_url('parfums/parfums-d-inspiration')); ?>">Les parfums d'inspiration</a><br>
 			<a href="<?php echo esc_url(aura_url('parfums/mallette-voyageuse')); ?>">Les Mallettes Voyageuses</a><br>
 			<a href="<?php echo esc_url(aura_url('parfums/liste-des-parfums')); ?>">Recevoir la liste</a><br>
 			<a href="<?php echo esc_url(aura_url('parfums/histoire-du-parfum')); ?>">L'histoire du parfum</a></p>

@@ -9,7 +9,7 @@ if ((($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['HTTP_X
 	$_SERVER['HTTPS'] = 'on';
 }
 
-define('AURA_V', '1.2.1');
+define('AURA_V', '1.3.0');
 define('AURA_EMAIL', 'contact@leafourelsandco.fr');
 define('AURA_TEL', '06 85 19 07 62');
 // Programme de fidélité : 1 point par euro dépensé ; chaque palier donne un bon d'achat
@@ -113,12 +113,13 @@ function aura_form() {
 		wp_safe_redirect(add_query_arg('envoi', 'erreur', $retour) . '#formulaire'); exit;
 	}
 	$types = ['Réservation de la Mallette Voyageuse', 'Demande de la liste des parfums', 'Message depuis le Concept Store', 'Ma sélection « Trouver mon parfum »'];
+	$types = apply_filters('aura_form_types', $types);
 	$type = in_array(wp_unslash($_POST['type'] ?? ''), $types, true) ? wp_unslash($_POST['type']) : 'Message depuis le site';
 	$nom = sanitize_text_field(wp_unslash($_POST['nom'] ?? ''));
 	$email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
 	$ok = false;
 	if ($nom && is_email($email)) {
-		$libelles = ['structure' => 'Structure', 'telephone' => 'Téléphone', 'commune' => 'Commune', 'duree' => 'Durée souhaitée', 'date' => 'Date souhaitée', 'option' => 'Option', 'envoi_par' => 'Recevoir la liste par', 'resultat' => 'Résultat du questionnaire'];
+		$libelles = ['structure' => 'Structure', 'telephone' => 'Téléphone', 'commune' => 'Commune', 'duree' => 'Durée souhaitée', 'date' => 'Date souhaitée', 'option' => 'Option', 'envoi_par' => 'Recevoir la liste par', 'resultat' => 'Résultat du questionnaire', 'selection' => 'Sélection'];
 		$corps = "$type\n\nNom : $nom\nE-mail : $email\n";
 		foreach ($libelles as $k => $l) {
 			$v = sanitize_text_field(wp_unslash($_POST[$k] ?? ''));
@@ -405,3 +406,4 @@ function aura_texte($quoi) {
 }
 
 require get_template_directory() . '/inc-plus.php';
+require get_template_directory() . '/inc-catalogue.php';

@@ -30,6 +30,7 @@
 		<ul>
 			<li><a href="<?php echo esc_url(aura_url('concept-store')); ?>"<?php echo aura_courant('concept-store'); ?>>L'esprit concept store</a></li>
 			<li><a href="<?php echo esc_url(aura_wc_url('shop')); ?>"<?php echo (function_exists('is_shop') && is_shop()) ? ' aria-current="page"' : ''; ?>>La boutique</a></li>
+			<li><a href="<?php echo esc_url(aura_url('catalogue') . '#boutique'); ?>">Le catalogue</a></li>
 			<?php if (taxonomy_exists('product_cat')) foreach (get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'exclude' => (int) get_option('default_product_cat'), 'number' => 5]) as $t) : if (is_wp_error($t)) continue; ?>
 				<li><a href="<?php echo esc_url(get_term_link($t)); ?>"<?php echo is_tax('product_cat', $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html($t->name); ?></a></li>
 			<?php endforeach; ?>
@@ -38,6 +39,7 @@
 	<?php else : ?>
 		<ul>
 			<li><a href="<?php echo esc_url(aura_url('parfums')); ?>"<?php echo aura_courant('parfums'); ?>>L'univers parfums</a></li>
+			<li><a href="<?php echo esc_url(aura_url('catalogue')); ?>"<?php echo aura_courant('catalogue'); ?>>Le catalogue</a></li>
 			<li><a href="<?php echo esc_url(aura_url('parfums/trouver-mon-parfum')); ?>"<?php echo aura_courant('parfums/trouver-mon-parfum'); ?>>Trouver mon parfum</a></li>
 			<li><a href="<?php echo esc_url(aura_url('parfums/parfums-d-inspiration')); ?>"<?php echo aura_courant('parfums/parfums-d-inspiration'); ?>>Les parfums d'inspiration</a></li>
 			<li><a href="<?php echo esc_url(aura_url('parfums/histoire-du-parfum')); ?>"<?php echo aura_courant('parfums/histoire-du-parfum'); ?>>L'histoire du parfum</a></li>

@@ -4,7 +4,7 @@
 	<p class="sur">L'univers Parfums</p>
 	<h1>Le parfum qui vous ressemble, <em>sans compromis.</em></h1>
 	<p class="intro">249 parfums d'inspiration des plus grandes maisons, de belle qualité et à prix accessibles, à sentir chez vous avant de choisir.</p>
-	<div class="boutons"><a class="btn" href="<?php echo esc_url(aura_url('parfums/trouver-mon-parfum')); ?>">Trouver mon parfum</a><a class="btn lign" href="<?php echo esc_url(aura_url('parfums/mallette-voyageuse')); ?>">Réserver une Mallette</a></div>
+	<div class="boutons"><a class="btn" href="<?php echo esc_url(aura_url('catalogue') . '#parfums'); ?>">Voir le catalogue</a><a class="btn lign" href="<?php echo esc_url(aura_url('parfums/trouver-mon-parfum')); ?>">Trouver mon parfum</a><a class="btn lign" href="<?php echo esc_url(aura_url('parfums/mallette-voyageuse')); ?>">Réserver une Mallette</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -32,6 +32,7 @@
 		<a class="carte lien" href="<?php echo esc_url(aura_url('parfums/parfums-d-inspiration')); ?>"><h3>Les parfums d'inspiration</h3><p>Ce que c'est, nos collections, nos contenances.</p><span>Découvrir →</span></a>
 		<a class="carte lien" href="<?php echo esc_url(aura_url('parfums/mallette-voyageuse')); ?>"><h3>Les Mallettes Voyageuses</h3><p>Les 249 parfums prêtés chez vous, de 2 jours à 2 semaines.</p><span>Réserver →</span></a>
 		<a class="carte lien" href="<?php echo esc_url(aura_url('parfums/histoire-du-parfum')); ?>"><h3>L'histoire du parfum</h3><p>Des encens antiques à la pyramide olfactive.</p><span>Lire →</span></a>
+		<a class="carte lien" href="<?php echo esc_url(aura_url('catalogue') . '#parfums'); ?>"><h3>Le catalogue</h3><p>Toute la gamme à explorer, par famille, collection ou note.</p><span>Explorer →</span></a>
 		<a class="carte lien" href="<?php echo esc_url(aura_url('parfums/liste-des-parfums')); ?>"><h3>La liste des parfums</h3><p>Recevez la liste à jour et nos conseils personnalisés.</p><span>La demander →</span></a>
 	</div>
 </div></section>
